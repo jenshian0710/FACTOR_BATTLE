@@ -1,0 +1,2869 @@
+<!DOCTYPE html>
+<!-- saved from url=(0065)file:///C:/Users/Jenshian/Downloads/factor_battle_kids_fixed.html -->
+<html lang="zh-Hant"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>決戰魔因數 — 勇者大冒險（童趣互動版）</title>
+<style>
+  :root {
+    --sky-bg: #eef7ff;
+    --cream-card: #fffdf7;
+    --hero-main: #0ea5e9;
+    --hero-dark: #0284c7;
+    --hero-light: #e0f2fe;
+    --hero-border: #38bdf8;
+    --boss-main: #f43f5e;
+    --boss-dark: #be123c;
+    --boss-light: #ffe4e6;
+    --boss-border: #fb7185;
+    --good-bg: #fef9c3;
+    --good-border: #facc15;
+    --good-shadow: #eab308;
+    --good-text: #713f12;
+    --factor-bg: #ffedd5;
+    --factor-border: #f97316;
+    --factor-text: #9a3412;
+    --sleep-bg: #f1f5f9;
+    --sleep-border: #cbd5e1;
+    --sleep-text: #94a3b8;
+    --mint: #10b981;
+    --mint-dark: #059669;
+    --purple: #8b5cf6;
+    --purple-dark: #6d28d9;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    font-family: "jf-openhuninn", "GenJyuuGothic", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", rounded, sans-serif;
+    background-color: var(--sky-bg);
+    background-image:
+      radial-gradient(#bae6fd 2px, transparent 2px),
+      radial-gradient(#fde68a 2px, transparent 2px);
+    background-size: 36px 36px;
+    background-position: 0 0, 18px 18px;
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .math-var {
+    font-family: "Times New Roman", Georgia, serif;
+    font-style: italic;
+    font-weight: 700;
+    padding: 0 2px;
+  }
+
+  .app-wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 12px 14px 24px;
+  }
+
+  /* === 1. 頂部童趣導覽列 === */
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #ffffff;
+    border: 3px solid #bae6fd;
+    border-radius: 22px;
+    padding: 10px 16px;
+    box-shadow: 0 6px 0 #bae6fd;
+    margin-bottom: 14px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #38bdf8, #2563eb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 0 #1d4ed8;
+    flex-shrink: 0;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 1.32rem;
+    font-weight: 900;
+    color: #0369a1;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+  }
+
+  .brand-sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .quick-switches {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pill-group {
+    display: inline-flex;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 14px;
+    gap: 4px;
+    border: 2px solid #e2e8f0;
+  }
+
+  .pill-btn {
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 800;
+    padding: 6px 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    touch-action: manipulation;
+  }
+
+  .pill-btn.active {
+    background: #ffffff;
+    color: #0284c7;
+    box-shadow: 0 3px 0 #bae6fd;
+  }
+
+  .pill-btn.size-btn {
+    padding: 6px 9px;
+    font-size: 0.84rem;
+  }
+  .pill-btn.size-btn.active {
+    background: #fef08a;
+    color: #854d0e;
+    box-shadow: 0 3px 0 #eab308;
+  }
+
+  .top-tools {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  /* 通用立體卡通按鈕 */
+  .toy-btn {
+    border: none;
+    border-radius: 14px;
+    padding: 8px 13px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    touch-action: manipulation;
+  }
+
+  .toy-btn:active:not(:disabled) {
+    transform: translateY(3px);
+  }
+  .toy-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .toy-blue { background: #38bdf8; color: #fff; box-shadow: 0 4px 0 #0284c7; }
+  .toy-blue:active:not(:disabled) { box-shadow: 0 1px 0 #0284c7; }
+
+  .toy-gold { background: #fbbf24; color: #78350f; box-shadow: 0 4px 0 #d97706; }
+  .toy-gold:active:not(:disabled) { box-shadow: 0 1px 0 #d97706; }
+
+  .toy-mint { background: #34d399; color: #064e3b; box-shadow: 0 4px 0 #059669; }
+  .toy-mint:active:not(:disabled) { box-shadow: 0 1px 0 #059669; }
+
+  .toy-pink { background: #fb7185; color: #fff; box-shadow: 0 4px 0 #be123c; }
+  .toy-pink:active:not(:disabled) { box-shadow: 0 1px 0 #be123c; }
+
+  .toy-white { background: #fff; color: #334155; border: 2px solid #cbd5e1; box-shadow: 0 4px 0 #cbd5e1; }
+  .toy-white:active:not(:disabled) { box-shadow: 0 1px 0 #cbd5e1; }
+
+  /* === 2. 精靈對話泡泡（整合操作指引＋雙擊確認） === */
+  .bubble-bar {
+    background: #ffffff;
+    border: 3px solid #fde047;
+    border-radius: 20px;
+    padding: 11px 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 5px 0 #fde047;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+
+  .bubble-bar.mode-confirm {
+    background: #eff6ff;
+    border-color: #38bdf8;
+    box-shadow: 0 5px 0 #38bdf8;
+  }
+
+  .bubble-bar.mode-danger {
+    background: #fff1f2;
+    border-color: #fb7185;
+    box-shadow: 0 5px 0 #fb7185;
+  }
+
+  .bubble-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .bubble-icon {
+    font-size: 1.7rem;
+    flex-shrink: 0;
+  }
+
+  .bubble-text {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.45;
+  }
+
+  .bubble-text .em-blue { color: #0284c7; font-weight: 900; }
+  .bubble-text .em-red { color: #e11d48; font-weight: 900; }
+  .bubble-text .em-gold { color: #b45309; font-weight: 900; }
+
+  .bubble-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  /* 關卡橫幅小條（僅在闖關模式顯示） */
+  .campaign-strip {
+    display: none;
+    background: linear-gradient(90deg, #fef3c7, #fde68a);
+    border: 2.5px solid #f59e0b;
+    border-radius: 14px;
+    padding: 7px 14px;
+    margin-bottom: 12px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #92400e;
+  }
+  .campaign-strip.visible { display: flex; }
+
+  /* === 3. 核心三欄戰場：左（我的寶藏）｜中（數字牌池）｜右（對手袋子） === */
+  .arena {
+    display: grid;
+    grid-template-columns: 245px 1fr 245px;
+    gap: 14px;
+    align-items: start;
+  }
+
+  /* 左右收藏箱共同樣式 */
+  .chest-panel {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+  }
+
+  .chest-left {
+    border: 3.5px solid var(--hero-border);
+    box-shadow: 0 7px 0 #bae6fd;
+  }
+  .chest-left.my-turn {
+    background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 42%);
+    box-shadow: 0 7px 0 var(--hero-main), 0 0 0 4px rgba(14, 165, 233, 0.22);
+  }
+
+  .chest-right {
+    border: 3.5px solid var(--boss-border);
+    box-shadow: 0 7px 0 #fecdd3;
+  }
+  .chest-right.my-turn {
+    background: linear-gradient(180deg, #fff1f2 0%, #ffffff 42%);
+    box-shadow: 0 7px 0 var(--boss-main), 0 0 0 4px rgba(244, 63, 94, 0.22);
+  }
+
+  .mascot-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .avatar-box {
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .chest-left .avatar-box { background: #e0f2fe; border: 2.5px solid #7dd3fc; }
+  .chest-right .avatar-box { background: #ffe4e6; border: 2.5px solid #fda4af; }
+
+  .avatar-box svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  .chest-meta {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .chest-name {
+    font-size: 0.98rem;
+    font-weight: 900;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .chest-left .chest-name { color: #0369a1; }
+  .chest-right .chest-name { color: #be123c; }
+
+  .turn-pill {
+    display: none;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-top: 3px;
+    width: fit-content;
+  }
+  .my-turn .turn-pill { display: inline-block; animation: bounceSoft 1.2s infinite; }
+  .chest-left .turn-pill { background: var(--hero-main); color: #fff; }
+  .chest-right .turn-pill { background: var(--boss-main); color: #fff; }
+
+  @keyframes bounceSoft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+  }
+
+  /* 大分數看板 */
+  .score-display {
+    border-radius: 18px;
+    padding: 10px 12px;
+    text-align: center;
+    position: relative;
+  }
+  .chest-left .score-display { background: var(--hero-light); border: 2px solid #bae6fd; }
+  .chest-right .score-display { background: var(--boss-light); border: 2px solid #fecdd3; }
+
+  .score-label {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--muted);
+  }
+
+  .score-num {
+    font-size: 2.4rem;
+    font-weight: 900;
+    line-height: 1.1;
+    transition: transform 0.2s ease;
+  }
+  .chest-left .score-num { color: var(--hero-dark); }
+  .chest-right .score-num { color: var(--boss-dark); }
+  .score-num.pop { transform: scale(1.22); }
+
+  .score-delta {
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    font-size: 0.9rem;
+    font-weight: 900;
+    padding: 2px 7px;
+    border-radius: 999px;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: all 0.25s ease;
+  }
+  .score-delta.show { opacity: 1; transform: translateY(0); }
+  .chest-left .score-delta { background: #0284c7; color: #fff; }
+  .chest-right .score-delta { background: #e11d48; color: #fff; }
+
+  /* 單人理論最高分目標條（放在左邊寶藏箱內，簡潔好懂） */
+  .goal-mini {
+    display: none;
+    background: #fffbeb;
+    border: 2px solid #fde047;
+    border-radius: 14px;
+    padding: 8px 10px;
+    font-size: 0.78rem;
+    color: #92400e;
+    font-weight: 800;
+  }
+  .goal-mini.visible { display: block; }
+
+  .goal-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+  }
+
+  .goal-track {
+    height: 10px;
+    background: #fef3c7;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid #fcd34d;
+  }
+  .goal-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #f59e0b, #10b981);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  /* 已拿到的數字牌收藏格（視覺化左右對照核心） */
+  .tray-title {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .loot-tray {
+    min-height: 120px;
+    max-height: 280px;
+    overflow-y: auto;
+    background: #f8fafc;
+    border: 2.5px dashed #cbd5e1;
+    border-radius: 16px;
+    padding: 9px;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 6px;
+  }
+
+  .loot-empty {
+    width: 100%;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin: auto 0;
+    padding: 18px 4px;
+  }
+
+  .loot-chip {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 7px;
+    border-radius: 11px;
+    font-size: 1rem;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    animation: chipPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes chipPop {
+    0% { transform: scale(0.4); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .chip-p1 {
+    background: #bae6fd;
+    color: #0369a1;
+    border: 2px solid #38bdf8;
+    box-shadow: 0 2px 0 #38bdf8;
+  }
+  .chip-p1.is-new {
+    background: #0284c7;
+    color: #fff;
+    border-color: #0369a1;
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.35);
+  }
+
+  .chip-p2 {
+    background: #fecdd3;
+    color: #9f1239;
+    border: 2px solid #fb7185;
+    box-shadow: 0 2px 0 #fb7185;
+  }
+  .chip-p2.is-new {
+    background: #e11d48;
+    color: #fff;
+    border-color: #9f1239;
+    box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.35);
+  }
+
+  .chip-confiscated {
+    background: repeating-linear-gradient(-45deg, #ffe4e6, #ffe4e6 5px, #fda4af 5px, #fda4af 10px);
+    color: #881337;
+    border: 2px solid #be123c;
+  }
+
+  .chip-confiscated-p1 {
+    background: repeating-linear-gradient(-45deg, #e0f2fe, #e0f2fe 5px, #7dd3fc 5px, #7dd3fc 10px);
+    color: #0c4a6e;
+    border: 2px solid #0284c7;
+  }
+
+  /* 加總算式盒：讓中年級學生一眼看懂總分怎麼加出來的 */
+  .sum-formula {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 7px 9px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #475569;
+    word-break: break-word;
+    max-height: 74px;
+    overflow-y: auto;
+    line-height: 1.45;
+  }
+
+  /* === 4. 中央數字牌池 === */
+  .center-panel {
+    background: #ffffff;
+    border: 3.5px solid #a7f3d0;
+    border-radius: 26px;
+    padding: 15px 16px;
+    box-shadow: 0 7px 0 #a7f3d0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pool-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .pool-title {
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: #065f46;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .mini-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .mini-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .leg-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+    gap: 10px;
+  }
+
+  /* 數字牌本體 */
+  .card-slot {
+    aspect-ratio: 1 / 1;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.52rem;
+    font-weight: 900;
+    position: relative;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+    touch-action: manipulation;
+  }
+
+  /* 尚有因數可選（陽光黃卡片） */
+  .card-slot.active-good {
+    background: var(--good-bg);
+    border: 3px solid var(--good-border);
+    color: var(--good-text);
+    box-shadow: 0 5px 0 var(--good-shadow);
+    cursor: pointer;
+  }
+
+  /* 無輔助盲算模式下的中性牌 */
+  .card-slot.active-neutral {
+    background: #ffffff;
+    border: 3px solid #94a3b8;
+    color: #1e293b;
+    box-shadow: 0 5px 0 #cbd5e1;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    .card-slot.active-good:hover,
+    .card-slot.active-neutral:hover {
+      transform: translateY(-4px) scale(1.04);
+      border-color: #0ea5e9;
+      box-shadow: 0 8px 0 #0284c7;
+    }
+    .card-slot.active-sleep:hover:not(.locked) {
+      transform: translateY(-2px);
+    }
+  }
+
+  /* 沒因數了（愛睏灰牌） */
+  .card-slot.active-sleep {
+    background: var(--sleep-bg);
+    border: 3px dashed var(--sleep-border);
+    color: var(--sleep-text);
+    box-shadow: none;
+    cursor: pointer;
+  }
+  .card-slot.active-sleep.locked { cursor: not-allowed; }
+
+  .card-slot.active-sleep::after {
+    content: "沒因數";
+    position: absolute;
+    bottom: 3px;
+    font-size: 0.6rem;
+    font-weight: 800;
+    color: #64748b;
+    background: #e2e8f0;
+    padding: 0 5px;
+    border-radius: 6px;
+  }
+
+  /* 雙擊預選中的卡片 */
+  .card-slot.is-pending {
+    background: #0ea5e9 !important;
+    border: 3px solid #0369a1 !important;
+    color: #fff !important;
+    transform: translateY(-5px) scale(1.07);
+    box-shadow: 0 7px 0 #0369a1, 0 0 0 4px rgba(14, 165, 233, 0.32) !important;
+    z-index: 4;
+  }
+  .card-slot.is-pending.is-danger {
+    background: #f43f5e !important;
+    border-color: #9f1239 !important;
+    box-shadow: 0 7px 0 #9f1239, 0 0 0 4px rgba(244, 63, 94, 0.35) !important;
+  }
+  .card-slot.is-pending::after {
+    content: "再點確認" !important;
+    position: absolute;
+    bottom: 3px;
+    font-size: 0.6rem;
+    font-weight: 800;
+    background: rgba(255, 255, 255, 0.25) !important;
+    color: #fff !important;
+    padding: 0 5px;
+    border-radius: 6px;
+  }
+  .card-slot.is-pending.is-danger::after {
+    content: "會沒收喔!" !important;
+  }
+
+  /* 因數預覽發光效果（讓孩子立刻看到哪幾張會飛去對手那邊） */
+  .card-slot.is-factor-glow {
+    background: var(--factor-bg) !important;
+    border: 3px solid var(--factor-border) !important;
+    color: var(--factor-text) !important;
+    box-shadow: 0 5px 0 #ea580c !important;
+    transform: scale(1.05);
+    z-index: 3;
+  }
+  .card-slot.is-factor-glow::after {
+    content: "對手拿→" !important;
+    position: absolute;
+    bottom: 2px;
+    font-size: 0.58rem;
+    font-weight: 900;
+    background: #f97316 !important;
+    color: #fff !important;
+    padding: 0 4px;
+    border-radius: 6px;
+  }
+
+  /* 已被拿走的空位（淡虛線保留格位，卡片已飛至左右兩側） */
+  .card-slot.is-empty {
+    background: transparent;
+    border: 2px dashed #e2e8f0;
+    color: #cbd5e1;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: default;
+    box-shadow: none;
+  }
+  .card-slot.is-empty.gone-left {
+    background: rgba(224, 242, 254, 0.38);
+    border-color: #bae6fd;
+    color: #7dd3fc;
+  }
+  .card-slot.is-empty.gone-right {
+    background: rgba(255, 228, 230, 0.38);
+    border-color: #fecdd3;
+    color: #fda4af;
+  }
+
+  .slot-mini-arrow {
+    position: absolute;
+    top: 3px;
+    font-size: 0.6rem;
+    font-weight: 900;
+  }
+
+  .pool-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 2px dashed #d1fae5;
+  }
+
+  .pool-count-info {
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: #047857;
+  }
+
+  .pool-btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* 飛行卡片動畫元素 */
+  .flying-card {
+    position: fixed;
+    z-index: 999;
+    pointer-events: none;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    font-weight: 900;
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease;
+  }
+  .flying-card.fly-left {
+    background: #0ea5e9;
+    color: #fff;
+    border: 3px solid #0284c7;
+    box-shadow: 0 6px 14px rgba(14, 165, 233, 0.4);
+  }
+  .flying-card.fly-right {
+    background: #fb7185;
+    color: #fff;
+    border: 3px solid #e11d48;
+    box-shadow: 0 6px 14px rgba(244, 63, 94, 0.4);
+  }
+
+  /* === 5. 響應式：手機／直立平板仍保留「左我、右對手」的直覺對照 === */
+  @media (max-width: 960px) {
+    .arena {
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .chest-left { order: 1; }
+    .chest-right { order: 2; }
+    .center-panel {
+      order: 3;
+      grid-column: 1 / -1;
+    }
+    .loot-tray {
+      min-height: 76px;
+      max-height: 135px;
+    }
+    .score-num { font-size: 1.9rem; }
+    .avatar-box { width: 46px; height: 46px; }
+    .avatar-box svg { width: 38px; height: 38px; }
+  }
+
+  @media (max-width: 520px) {
+    .app-wrap { padding: 8px 8px 20px; }
+    .cards-grid {
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+    .card-slot { font-size: 1.28rem; border-radius: 13px; }
+    .chest-panel { padding: 10px 9px; border-radius: 18px; }
+    .loot-chip { min-width: 30px; height: 30px; font-size: 0.86rem; padding: 0 5px; }
+    .sum-formula { font-size: 0.72rem; max-height: 56px; }
+    .brand h1 { font-size: 1.15rem; }
+  }
+
+  /* === 6. 彈窗系統 === */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.56);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 80;
+    backdrop-filter: blur(2px);
+  }
+  .modal-backdrop.open { display: flex; }
+  #leaderboardModal { z-index: 95; }
+  #quickNameModal { z-index: 110; }
+
+  .modal {
+    background: #ffffff;
+    border: 4px solid #bae6fd;
+    border-radius: 26px;
+    max-width: 640px;
+    width: 100%;
+    padding: 22px 24px;
+    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.25);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal h2 {
+    margin: 0 0 12px;
+    color: #0369a1;
+    font-size: 1.32rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* 圖解怎麼玩卡片 */
+  .howto-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .howto-card {
+    background: #f8fafc;
+    border: 2.5px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 12px;
+    text-align: center;
+  }
+  .howto-card .big-emoji { font-size: 2rem; margin-bottom: 4px; }
+  .howto-card h4 { margin: 4px 0 6px; font-size: 0.96rem; color: #0f172a; }
+  .howto-card p { margin: 0; font-size: 0.83rem; color: #475569; line-height: 1.5; }
+
+  .example-box {
+    background: #fffbeb;
+    border: 2.5px solid #fde047;
+    border-radius: 16px;
+    padding: 12px 14px;
+    font-size: 0.88rem;
+    color: #78350f;
+    margin-top: 10px;
+    line-height: 1.6;
+  }
+
+  /* 設定表單 */
+  .setting-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .setting-row label {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #475569;
+  }
+  select, input[type="number"], input[type="text"] {
+    padding: 8px 11px;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-family: inherit;
+    font-weight: 600;
+    background: #fff;
+    color: var(--text);
+    width: 100%;
+  }
+
+  .form-3col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.3fr;
+    gap: 8px;
+  }
+  @media (max-width: 500px) { .form-3col { grid-template-columns: 1fr; } }
+
+  /* 闖關地圖 */
+  .campaign-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .level-card {
+    border: 3px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 12px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .level-card.unlocked { border-color: #7dd3fc; background: #f0f9ff; }
+  .level-card.cleared { border-color: #34d399; background: #ecfdf5; }
+  .level-card.locked { opacity: 0.6; background: #f1f5f9; }
+  .level-head { display: flex; justify-content: space-between; font-weight: 900; font-size: 0.94rem; }
+  .level-meta { font-size: 0.8rem; color: #475569; font-weight: 600; }
+
+  /* 排行榜與紀錄表 */
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .tab-btn {
+    border: none; padding: 7px 12px; border-radius: 10px;
+    background: #f1f5f9; color: #475569; font-weight: 800; font-size: 0.84rem; cursor: pointer;
+  }
+  .tab-btn.active { background: #0ea5e9; color: #fff; }
+
+  .clean-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+  }
+  .clean-table th, .clean-table td {
+    padding: 8px 7px;
+    border-bottom: 1.5px solid #f1f5f9;
+    text-align: left;
+  }
+  .clean-table th { background: #f8fafc; color: #64748b; font-weight: 800; }
+
+  .sample-seq-box {
+    display: none;
+    background: #fefce8;
+    border: 2px solid #fde047;
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    font-size: 0.86rem;
+    text-align: left;
+    color: #713f12;
+    font-weight: 700;
+  }
+  .sample-seq-box.open { display: block; }
+
+  /* 慶祝彩帶 */
+  .confetti-piece {
+    position: fixed;
+    width: 10px;
+    height: 14px;
+    top: -20px;
+    z-index: 120;
+    pointer-events: none;
+    border-radius: 3px;
+    animation: confettiFall 2.2s linear forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-wrap">
+  <!-- 1. 頂部簡潔導覽列 -->
+  <header class="top-bar">
+    <div class="brand">
+      <div class="brand-logo">🏰</div>
+      <div>
+        <h1>決戰魔因數</h1>
+        <div class="brand-sub" id="profileMini">訪客冒險中｜⭐ 0/24｜⚡ 單擊選牌</div>
+      </div>
+    </div>
+
+    <div class="quick-switches">
+      <div class="pill-group" id="modePills">
+        <button class="pill-btn active" data-mode="solo">🧙‍♂️ 單人打怪</button>
+        <button class="pill-btn" data-mode="ai">🤖 打機器人</button>
+        <button class="pill-btn" data-mode="pvp">👫 雙人PK</button>
+      </div>
+
+      <div class="pill-group" id="sizePills">
+        <button class="pill-btn size-btn" data-n="12">1~12</button>
+        <button class="pill-btn size-btn active" data-n="20">1~20</button>
+        <button class="pill-btn size-btn" data-n="30">1~30</button>
+        <button class="pill-btn size-btn" data-n="40">1~40</button>
+      </div>
+    </div>
+
+    <div class="top-tools">
+      <button class="toy-btn toy-gold" id="btnCampaign">🗺️ 闖關</button>
+      <button class="toy-btn toy-mint" id="btnLeaderboard">🏆 排行</button>
+      <button class="toy-btn toy-white" id="btnHelp">❓ 怎麼玩</button>
+      <button class="toy-btn toy-white" id="btnSettings">⚙️ 設定</button>
+      <button class="toy-btn toy-white" id="btnSound" title="音效開關">🔊</button>
+    </div>
+  </header>
+
+  <!-- 闖關提示小條（僅闖關中顯示） -->
+  <div class="campaign-strip" id="campaignStrip">
+    <span id="campaignStripText"></span>
+    <button class="toy-btn toy-white" id="btnLeaveCampaign" style="padding:4px 10px;font-size:0.78rem;">離開關卡</button>
+  </div>
+
+  <!-- 2. 可愛精靈對話引導泡泡（同時承載手機雙擊確認按鈕） -->
+  <div class="bubble-bar" id="bubbleBar">
+    <div class="bubble-left">
+      <div class="bubble-icon" id="bubbleIcon">🧚‍♂️</div>
+      <div class="bubble-text" id="bubbleText">哈囉 <strong>小勇者</strong>！點一張中間的牌，它會飛到<span class="em-blue">左邊給你</span>，它的因數會飛到<span class="em-red">右邊給魔因數怪獸</span>！</div>
+    </div>
+    <div class="bubble-actions" id="bubbleActions" style="display:none;">
+      <button class="toy-btn toy-white" id="btnCancelConfirm">換一張</button>
+      <button class="toy-btn toy-blue" id="btnDoConfirm">✅ 就拿這張！</button>
+    </div>
+  </div>
+
+  <!-- 3. 核心三欄戰場：左（我的寶藏）｜中（中間牌池）｜右（怪獸／對手袋子） -->
+  <main class="arena">
+    <!-- 左邊：玩家已拿到的數字與總分 -->
+    <section class="chest-panel chest-left my-turn" id="chestLeft">
+      <div class="mascot-header">
+        <div class="avatar-box" id="avatarLeft">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="36" r="21" fill="#fde68a" stroke="#f59e0b" stroke-width="3"></circle>
+      <path d="M12 29 C16 10, 48 10, 52 29 Z" fill="#0ea5e9" stroke="#0369a1" stroke-width="3"></path>
+      <polygon points="32,8 35,16 43,16 37,20 39,27 32,23 25,27 27,20 21,16 29,16" fill="#fef08a" stroke="#d97706" stroke-width="1.5"></polygon>
+      <circle cx="24" cy="37" r="3.2" fill="#1e293b"></circle>
+      <circle cx="40" cy="37" r="3.2" fill="#1e293b"></circle>
+      <circle cx="25" cy="36" r="1" fill="#fff"></circle>
+      <circle cx="41" cy="36" r="1" fill="#fff"></circle>
+      <circle cx="19" cy="42" r="3" fill="#fda4af" opacity="0.7"></circle>
+      <circle cx="45" cy="42" r="3" fill="#fda4af" opacity="0.7"></circle>
+      <path d="M26 44 Q32 50 38 44" fill="none" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"></path>
+    </svg></div>
+        <div class="chest-meta">
+          <div class="chest-name" id="nameLeft">小勇者</div>
+          <div class="turn-pill">✨ 輪到你選牌！</div>
+        </div>
+      </div>
+
+      <div class="score-display" id="scoreBoxLeft">
+        <div class="score-label">目前總分</div>
+        <div class="score-num" id="scoreLeft">0</div>
+        <span class="score-delta" id="deltaLeft">+0</span>
+      </div>
+
+      <!-- 單人模式滿分目標條 -->
+      <div class="goal-mini visible" id="goalMini">
+        <div class="goal-row">
+          <span>🌟 理論滿分目標</span>
+          <span id="goalRatioText">0 / 124 分</span>
+        </div>
+        <div class="goal-track">
+          <div class="goal-fill" id="goalFill" style="width: 0%;"></div>
+        </div>
+        <div style="margin-top:4px;display:flex;justify-content:space-between;font-size:0.72rem;color:#b45309;">
+          <span id="goalPctText">達成 0%</span>
+          <span id="goalBestText">最高 124 分</span>
+        </div>
+      </div>
+
+      <div class="tray-title">
+        <span>💎 我拿到的牌</span>
+        <span id="countLeft">0 張</span>
+      </div>
+      <div class="loot-tray" id="trayLeft"><div class="loot-empty">選一張牌就會飛來這裡喔！</div></div>
+
+      <div class="sum-formula" id="formulaLeft">算式：尚未拿牌</div>
+    </section>
+
+    <!-- 中間：尚未抽完的數字牌池 -->
+    <section class="center-panel">
+      <div class="pool-header">
+        <div class="pool-title">🃏 中間牌池（1 到 <span id="poolMaxLabel">20</span>）</div>
+        <div class="mini-legend">
+          <span><i class="leg-dot" style="background:#fef9c3;border:2px solid #facc15;"></i>可以選</span>
+          <span><i class="leg-dot" style="background:#ffedd5;border:2px solid #f97316;"></i>對手會拿走的因數</span>
+          <span><i class="leg-dot" style="background:#f1f5f9;border:2px dashed #94a3b8;"></i>沒因數了</span>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="cardsGrid"><div class="card-slot active-sleep" data-num="1">1</div><div class="card-slot active-good" data-num="2">2</div><div class="card-slot active-good" data-num="3">3</div><div class="card-slot active-good" data-num="4">4</div><div class="card-slot active-good" data-num="5">5</div><div class="card-slot active-good" data-num="6">6</div><div class="card-slot active-good" data-num="7">7</div><div class="card-slot active-good" data-num="8">8</div><div class="card-slot active-good" data-num="9">9</div><div class="card-slot active-good" data-num="10">10</div><div class="card-slot active-good" data-num="11">11</div><div class="card-slot active-good" data-num="12">12</div><div class="card-slot active-good" data-num="13">13</div><div class="card-slot active-good" data-num="14">14</div><div class="card-slot active-good" data-num="15">15</div><div class="card-slot active-good" data-num="16">16</div><div class="card-slot active-good" data-num="17">17</div><div class="card-slot active-good" data-num="18">18</div><div class="card-slot active-good" data-num="19">19</div><div class="card-slot active-good" data-num="20">20</div></div>
+
+      <div class="pool-footer">
+        <div class="pool-count-info" id="poolInfo">場上還剩 20 張牌（總和 210 分）</div>
+        <div class="pool-btns">
+          <button class="toy-btn toy-white" id="btnHintTip" style="padding:7px 11px;font-size:0.82rem;">💡 給我小提示</button>
+          <button class="toy-btn toy-white" id="btnUndo" disabled="" style="padding:7px 11px;font-size:0.82rem;">↩️ 退回一步</button>
+          <button class="toy-btn toy-blue" id="btnRestart" style="padding:7px 12px;font-size:0.82rem;">🔄 重玩</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右邊：對手／怪獸拿走的因數牌與總分 -->
+    <section class="chest-panel chest-right" id="chestRight">
+      <div class="mascot-header">
+        <div class="avatar-box" id="avatarRight">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M15 22 L10 8 L24 16 Z" fill="#facc15" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"></path>
+      <path d="M49 22 L54 8 L40 16 Z" fill="#facc15" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"></path>
+      <rect x="12" y="16" width="40" height="40" rx="18" fill="#fb7185" stroke="#be123c" stroke-width="3"></rect>
+      <circle cx="24" cy="33" r="4.5" fill="#fff"></circle>
+      <circle cx="40" cy="33" r="4.5" fill="#fff"></circle>
+      <circle cx="25" cy="33" r="2.2" fill="#1e293b"></circle>
+      <circle cx="39" cy="33" r="2.2" fill="#1e293b"></circle>
+      <path d="M22 45 Q32 51 42 45" fill="none" stroke="#881337" stroke-width="2.8" stroke-linecap="round"></path>
+      <polygon points="26,46 28,50 30,47" fill="#fff"></polygon>
+      <polygon points="34,47 36,50 38,46" fill="#fff"></polygon>
+    </svg></div>
+        <div class="chest-meta">
+          <div class="chest-name" id="nameRight">魔因數怪獸</div>
+          <div class="turn-pill">⚡ 思考中...</div>
+        </div>
+      </div>
+
+      <div class="score-display" id="scoreBoxRight">
+        <div class="score-label">目前總分</div>
+        <div class="score-num" id="scoreRight">0</div>
+        <span class="score-delta" id="deltaRight">+0</span>
+      </div>
+
+      <div class="tray-title">
+        <span id="trayRightTitle">👾 怪獸收走的因數</span>
+        <span id="countRight">0 張</span>
+      </div>
+      <div class="loot-tray" id="trayRight"><div class="loot-empty">對手拿到的牌會集中到這裡！</div></div>
+
+      <div class="sum-formula" id="formulaRight">算式：尚未拿牌</div>
+    </section>
+  </main>
+</div>
+
+<!-- 彈窗 1：圖解怎麼玩 -->
+<div class="modal-backdrop" id="helpModal">
+  <div class="modal">
+    <h2>📖 怎麼玩「決戰魔因數」？</h2>
+    <div class="howto-steps">
+      <div class="howto-card">
+        <div class="big-emoji">👈💎</div>
+        <h4>1. 選一張大數字</h4>
+        <p>從中間選一張數字牌，這張牌會飛到<strong>左邊</strong>，加進你的總分！</p>
+      </div>
+      <div class="howto-card">
+        <div class="big-emoji">👾👉</div>
+        <h4>2. 因數給對手</h4>
+        <p>所有能整除它的其他數字（因數），會飛到<strong>右邊</strong>送給怪獸或對手！</p>
+      </div>
+      <div class="howto-card">
+        <div class="big-emoji">💥😱</div>
+        <h4>3. 小心沒因數</h4>
+        <p>如果選的牌在場上已經<strong>沒有因數</strong>，剩下的牌會全部被沒收！</p>
+      </div>
+    </div>
+    <div class="example-box">
+      <strong>🍎 舉個例子：</strong><br>
+      如果你選 <strong>12</strong>，左邊的你得到 <strong>12 分</strong>；<br>
+      12 的因數（不包含自己）有 <strong>1、2、3、4、6</strong>，如果它們都還在中間，怪獸就會一次收走 <strong>1 + 2 + 3 + 4 + 6 = 16 分</strong>，反而比你高！<br>
+      👉 <strong>致勝小秘密：</strong>第一手趁 <strong>1</strong> 還在場上，趕快搶走<strong>最大的質數</strong>（例如 1～20 裡面的 <strong>19</strong>），你拿 19 分，怪獸只能拿 1 分喔！
+    </div>
+    <div style="text-align:center;margin-top:16px;">
+      <button class="toy-btn toy-blue" id="btnCloseHelp">我知道了，開始冒險！🚀</button>
+    </div>
+  </div>
+</div>
+
+<!-- 彈窗 2：進階設定與對戰紀錄（把複雜選項收納在此，保持主畫面純淨） -->
+<div class="modal-backdrop" id="settingsModal">
+  <div class="modal">
+    <h2>⚙️ 遊戲設定與對戰紀錄</h2>
+
+    <div class="tabs" id="settingTabs">
+      <button class="tab-btn active" data-stab="opts">🎛️ 遊戲與防誤觸設定</button>
+      <button class="tab-btn" data-stab="log">📋 本局出牌紀錄表</button>
+    </div>
+
+    <div id="settingPaneOpts">
+      <div class="setting-row">
+        <label>🧑‍🎓 選手資料（登錄班級排行榜用）</label>
+        <div class="form-3col">
+          <input type="text" id="inputClass" placeholder="班級（例：401）" maxlength="12">
+          <input type="text" id="inputSeat" placeholder="座號（例：05）" maxlength="6">
+          <input type="text" id="inputName" placeholder="姓名或暱稱" maxlength="16">
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <label>🛡️ 手機／平板防誤觸（雙擊確認模式）</label>
+        <select id="confirmMode">
+          <option value="auto" selected="">自動偵測（平板／手機自動開啟雙擊確認）</option>
+          <option value="on">一律開啟（點第 1 下預覽因數，點第 2 下才出牌）</option>
+          <option value="off">單擊直接選牌（電腦滑鼠快速模式）</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <label>⚖️ 選到「沒因數的牌」時的規則</label>
+        <select id="ruleMode">
+          <option value="penalty" selected="">經典魔因數：誤選沒因數的牌，剩餘全部送給對手</option>
+          <option value="strict">溫和練習版（Taxman）：禁止點沒因數的牌，直到無牌可選才結算</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <label>🤖 機器人難度（打機器人模式）</label>
+        <select id="aiDifficulty">
+          <option value="easy" selected="">初階機器人（適合中年級練習）</option>
+          <option value="hard">大師機器人（會思考下一手的高手 AI）</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <label>🔍 輔助提示程度</label>
+        <select id="hintMode">
+          <option value="all" selected="">新手友善（標示灰牌＋發光顯示因數）</option>
+          <option value="factors-only">進階練習（只發光顯示因數，不標灰牌）</option>
+          <option value="none">高手盲算（關閉所有因數提示）</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <label>🔢 自訂最大數字 <span class="math-var">n</span>（6 到 60 之間）</label>
+        <div style="display:flex;gap:8px;">
+          <input type="number" id="customMaxN" min="6" max="60" value="20">
+          <button class="toy-btn toy-gold" id="btnApplyCustomN" style="flex-shrink:0;">套用數字</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="settingPaneLog" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-size:0.84rem;color:var(--muted);font-weight:700;" id="logSummaryText">尚未開始出牌</span>
+        <button class="toy-btn toy-white" id="btnCopyLog" style="padding:5px 10px;font-size:0.8rem;">📋 複製紀錄</button>
+      </div>
+      <div style="max-height:300px;overflow-y:auto;border:2px solid #e2e8f0;border-radius:14px;">
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th>手</th>
+              <th>出牌者</th>
+              <th>選牌</th>
+              <th>對手收走因數</th>
+              <th>淨賺</th>
+            </tr>
+          </thead>
+          <tbody id="recordBody"><tr><td colspan="5" style="text-align:center;color:var(--muted);padding:16px;">目前還沒有出牌紀錄</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+      <button class="toy-btn toy-blue" id="btnSaveSettings">💾 儲存並關閉</button>
+    </div>
+  </div>
+</div>
+
+<!-- 彈窗 3：闖關地圖 -->
+<div class="modal-backdrop" id="campaignModal">
+  <div class="modal">
+    <h2>
+      <span>🗺️ 勇者闖關地圖</span>
+      <span style="font-size:0.9rem;color:#d97706;" id="campaignModalStars">⭐ 0 / 24</span>
+    </h2>
+    <p style="font-size:0.85rem;color:var(--muted);margin:0 0 8px;font-weight:600;">從 1～10 開始一步步打敗魔因數怪獸與機器人，挑戰摘下 3 顆星！</p>
+    <div class="campaign-grid" id="campaignGrid"><div class="level-card unlocked">
+        <div class="level-head">
+          <span>第 1 關｜森林起點</span>
+          <span style="color:#f59e0b;">☆☆☆</span>
+        </div>
+        <div class="level-meta">單人打怪（1～10）</div>
+        <div class="level-meta">目標：<strong>贏過怪獸（≥ 28 分）</strong></div>
+        <div class="level-meta">尚未通關</div>
+      <button class="toy-btn toy-blue" style="margin-top: 6px; justify-content: center; padding: 6px 10px; font-size: 0.84rem;">▶️ 出發挑戰！</button></div><div class="level-card unlocked">
+        <div class="level-head">
+          <span>第 2 關｜質數先鋒</span>
+          <span style="color:#f59e0b;">☆☆☆</span>
+        </div>
+        <div class="level-meta">單人打怪（1～12）</div>
+        <div class="level-meta">目標：<strong>贏過怪獸（≥ 40 分）</strong></div>
+        <div class="level-meta">尚未通關</div>
+      <button class="toy-btn toy-blue" style="margin-top: 6px; justify-content: center; padding: 6px 10px; font-size: 0.84rem;">▶️ 出發挑戰！</button></div><div class="level-card unlocked">
+        <div class="level-head">
+          <span>第 3 關｜因數小屋</span>
+          <span style="color:#f59e0b;">☆☆☆</span>
+        </div>
+        <div class="level-meta">單人打怪（1～15）</div>
+        <div class="level-meta">目標：<strong>贏過怪獸（≥ 61 分）</strong></div>
+        <div class="level-meta">尚未通關</div>
+      <button class="toy-btn toy-blue" style="margin-top: 6px; justify-content: center; padding: 6px 10px; font-size: 0.84rem;">▶️ 出發挑戰！</button></div><div class="level-card unlocked">
+        <div class="level-head">
+          <span>第 4 關｜初遇機器人</span>
+          <span style="color:#f59e0b;">☆☆☆</span>
+        </div>
+        <div class="level-meta">初階機器人（1～20）</div>
+        <div class="level-meta">目標：<strong>打敗初階機器人</strong></div>
+        <div class="level-meta">尚未通關</div>
+      <button class="toy-btn toy-blue" style="margin-top: 6px; justify-content: center; padding: 6px 10px; font-size: 0.84rem;">▶️ 出發挑戰！</button></div><div class="level-card unlocked">
+        <div class="level-head">
+          <span>第 5 關｜寶藏洞穴</span>
+          <span style="color:#f59e0b;">☆☆☆</span>
+        </div>
+        <div class="level-meta">單人打怪（1～24）</div>
+        <div class="level-meta">目標：<strong>贏過怪獸（≥ 151 分）</strong></div>
+        <div class="level-meta">尚未通關</div>
+      <button class="toy-btn toy-blue" style="margin-top: 6px; justify-content: center; padding: 6px 10px; font-size: 0.84rem;">▶️ 出發挑戰！</button></div><div class="level-card unlocked">
+        <div class="level-head">
+          <span>第 6 關｜數字城堡</span>
+          <span style="color:#f59e0b;">☆☆☆</span>
+        </div>
+        <div class="level-meta">單人打怪（1～30）</div>
+        <div class="level-meta">目標：<strong>贏過怪獸（≥ 233 分）</strong></div>
+        <div class="level-meta">尚未通關</div>
+      <button class="toy-btn toy-blue" style="margin-top: 6px; justify-content: center; padding: 6px 10px; font-size: 0.84rem;">▶️ 出發挑戰！</button></div><div class="level-card unlocked">
+        <div class="level-head">
+          <span>第 7 關｜大師機器人</span>
+          <span style="color:#f59e0b;">☆☆☆</span>
+        </div>
+        <div class="level-meta">大師機器人（1～30）</div>
+        <div class="level-meta">目標：<strong>打敗大師機器人</strong></div>
+        <div class="level-meta">尚未通關</div>
+      <button class="toy-btn toy-blue" style="margin-top: 6px; justify-content: center; padding: 6px 10px; font-size: 0.84rem;">▶️ 出發挑戰！</button></div><div class="level-card unlocked">
+        <div class="level-head">
+          <span>第 8 關｜魔因數之巔</span>
+          <span style="color:#f59e0b;">☆☆☆</span>
+        </div>
+        <div class="level-meta">單人打怪（1～40）</div>
+        <div class="level-meta">目標：<strong>贏過怪獸（≥ 411 分）</strong></div>
+        <div class="level-meta">尚未通關</div>
+      <button class="toy-btn toy-blue" style="margin-top: 6px; justify-content: center; padding: 6px 10px; font-size: 0.84rem;">▶️ 出發挑戰！</button></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px;">
+      <button class="toy-btn toy-white" id="btnUnlockAll" style="padding:6px 10px;font-size:0.8rem;">🔓 教師示範：解鎖全關卡</button>
+      <button class="toy-btn toy-blue" id="btnCloseCampaign">關閉</button>
+    </div>
+  </div>
+</div>
+
+<!-- 彈窗 4：班級排行榜 -->
+<div class="modal-backdrop" id="leaderboardModal">
+  <div class="modal">
+    <h2>
+      <span>🏆 班級排行榜</span>
+      <button class="toy-btn toy-white" id="btnExportCsv" style="padding:5px 10px;font-size:0.8rem;">📥 匯出 CSV</button>
+    </h2>
+    <div class="tabs" id="lbTabs">
+      <button class="tab-btn active" data-tab="solo">🧙‍♂️ 單人打怪榜</button>
+      <button class="tab-btn" data-tab="campaign">⭐ 闖關星數榜</button>
+      <button class="tab-btn" data-tab="ai">🤖 打機器人榜</button>
+    </div>
+    <div id="lbFilterRow" style="display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:0.85rem;font-weight:700;">
+      <span>篩選題目：</span>
+      <select id="lbFilterN" style="width:auto;min-width:140px;">
+        <option value="all">全部題目</option>
+        <option value="10">1～10（滿分 40）</option>
+        <option value="12">1～12（滿分 50）</option>
+        <option value="15">1～15（滿分 81）</option>
+        <option value="20">1～20（滿分 124）</option>
+        <option value="24">1～24（滿分 182）</option>
+        <option value="30">1～30（滿分 301）</option>
+        <option value="40">1～40（滿分 525）</option>
+      </select>
+    </div>
+    <div style="max-height:310px;overflow-y:auto;border:2px solid #e2e8f0;border-radius:14px;">
+      <table class="clean-table">
+        <thead id="lbHead"></thead>
+        <tbody id="lbBody"></tbody>
+      </table>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;">
+      <button class="toy-btn toy-white" id="btnClearLb" style="padding:6px 10px;font-size:0.8rem;color:#e11d48;border-color:#fecdd3;">🗑️ 教師清空榜單</button>
+      <button class="toy-btn toy-blue" id="btnCloseLb">關閉</button>
+    </div>
+  </div>
+</div>
+
+<!-- 彈窗 6：遊戲結算 -->
+<div class="modal-backdrop" id="resultModal">
+  <div class="modal" style="text-align:center;max-width:520px;">
+    <h2 id="resultTitle" style="justify-content:center;font-size:1.5rem;">🎉 勇者大獲全勝！</h2>
+    <div id="resultStars" style="font-size:2rem;margin:4px 0;"></div>
+    <div id="resultScoreCompare" style="display:flex;justify-content:center;align-items:center;gap:14px;margin:10px 0;">
+      <div style="background:#e0f2fe;border:2.5px solid #38bdf8;border-radius:16px;padding:10px 18px;min-width:120px;">
+        <div style="font-size:0.8rem;font-weight:800;color:#0369a1;" id="resLeftName">小勇者</div>
+        <div style="font-size:2rem;font-weight:900;color:#0284c7;" id="resLeftScore">0</div>
+      </div>
+      <div style="font-weight:900;color:#94a3b8;font-size:1.2rem;">VS</div>
+      <div style="background:#ffe4e6;border:2.5px solid #fb7185;border-radius:16px;padding:10px 18px;min-width:120px;">
+        <div style="font-size:0.8rem;font-weight:800;color:#9f1239;" id="resRightName">魔因數怪獸</div>
+        <div style="font-size:2rem;font-weight:900;color:#e11d48;" id="resRightScore">0</div>
+      </div>
+    </div>
+    <p id="resultDetail" style="font-size:0.95rem;font-weight:700;color:#475569;margin:8px 0;"></p>
+
+    <div id="optRevealArea" style="display:none;margin-top:8px;">
+      <button class="toy-btn toy-white" id="btnRevealSeq" style="padding:6px 12px;font-size:0.82rem;">🔍 偷看理論滿分的取牌順序</button>
+      <div class="sample-seq-box" id="sampleSeqBox"></div>
+    </div>
+
+    <div id="submitLbArea" style="margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:8px;">
+      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+        <button class="toy-btn toy-mint" id="btnSubmitLb">🏆 登錄到班級排行榜</button>
+        <button class="toy-btn toy-gold" id="btnViewLbNow" style="display:none;">📋 立刻查看排行榜</button>
+      </div>
+      <div id="submitLbNote" style="font-size:0.82rem;font-weight:700;color:#059669;display:none;"></div>
+    </div>
+
+    <div style="margin-top:16px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+      <button class="toy-btn toy-white" id="btnCloseResult">👀 看左右牌堆</button>
+      <button class="toy-btn toy-blue" id="btnPlayAgain">🔄 再玩一次</button>
+      <button class="toy-btn toy-gold" id="btnNextLevel" style="display:none;">➡️ 挑戰下一關！</button>
+    </div>
+  </div>
+</div>
+
+<!-- 彈窗 6：快速填名（z-index 置頂於結算視窗上方） -->
+<div class="modal-backdrop" id="quickNameModal">
+  <div class="modal" style="max-width:440px;">
+    <h2>✏️ 留下你的大名上榜吧！</h2>
+    <div class="form-3col" style="margin:12px 0;">
+      <input type="text" id="qClass" placeholder="班級（例：401）" maxlength="12">
+      <input type="text" id="qSeat" placeholder="座號（例：05）" maxlength="6">
+      <input type="text" id="qName" placeholder="姓名／暱稱（必填）" maxlength="16">
+    </div>
+    <div id="qNameError" style="display:none;color:#e11d48;font-size:0.85rem;font-weight:800;margin-bottom:10px;">⚠️ 請先輸入姓名或暱稱才能登錄喔！</div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button class="toy-btn toy-white" id="btnCancelQuickName">先不要</button>
+      <button class="toy-btn toy-mint" id="btnConfirmQuickName">🏆 確認登錄！</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  // === 1. 可愛內嵌 SVG 角色圖示 ===
+  const SVG_HERO = `
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="36" r="21" fill="#fde68a" stroke="#f59e0b" stroke-width="3"/>
+      <path d="M12 29 C16 10, 48 10, 52 29 Z" fill="#0ea5e9" stroke="#0369a1" stroke-width="3"/>
+      <polygon points="32,8 35,16 43,16 37,20 39,27 32,23 25,27 27,20 21,16 29,16" fill="#fef08a" stroke="#d97706" stroke-width="1.5"/>
+      <circle cx="24" cy="37" r="3.2" fill="#1e293b"/>
+      <circle cx="40" cy="37" r="3.2" fill="#1e293b"/>
+      <circle cx="25" cy="36" r="1" fill="#fff"/>
+      <circle cx="41" cy="36" r="1" fill="#fff"/>
+      <circle cx="19" cy="42" r="3" fill="#fda4af" opacity="0.7"/>
+      <circle cx="45" cy="42" r="3" fill="#fda4af" opacity="0.7"/>
+      <path d="M26 44 Q32 50 38 44" fill="none" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+    </svg>`;
+
+  const SVG_MONSTER = `
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M15 22 L10 8 L24 16 Z" fill="#facc15" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M49 22 L54 8 L40 16 Z" fill="#facc15" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/>
+      <rect x="12" y="16" width="40" height="40" rx="18" fill="#fb7185" stroke="#be123c" stroke-width="3"/>
+      <circle cx="24" cy="33" r="4.5" fill="#fff"/>
+      <circle cx="40" cy="33" r="4.5" fill="#fff"/>
+      <circle cx="25" cy="33" r="2.2" fill="#1e293b"/>
+      <circle cx="39" cy="33" r="2.2" fill="#1e293b"/>
+      <path d="M22 45 Q32 51 42 45" fill="none" stroke="#881337" stroke-width="2.8" stroke-linecap="round"/>
+      <polygon points="26,46 28,50 30,47" fill="#fff"/>
+      <polygon points="34,47 36,50 38,46" fill="#fff"/>
+    </svg>`;
+
+  const SVG_ROBOT = `
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <line x1="32" y1="7" x2="32" y2="16" stroke="#475569" stroke-width="3.5"/>
+      <circle cx="32" cy="7" r="4" fill="#f43f5e"/>
+      <rect x="11" y="16" width="42" height="38" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+      <rect x="17" y="24" width="30" height="14" rx="6" fill="#0f172a"/>
+      <circle cx="25" cy="31" r="3.5" fill="#38bdf8"/>
+      <circle cx="39" cy="31" r="3.5" fill="#38bdf8"/>
+      <rect x="23" y="44" width="18" height="5" rx="2.5" fill="#fb7185"/>
+    </svg>`;
+
+  const SVG_RIVAL = `
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="36" r="21" fill="#fed7aa" stroke="#ea580c" stroke-width="3"/>
+      <path d="M12 29 C16 10, 48 10, 52 29 Z" fill="#f43f5e" stroke="#9f1239" stroke-width="3"/>
+      <circle cx="32" cy="18" r="5" fill="#fef08a" stroke="#d97706" stroke-width="2"/>
+      <circle cx="24" cy="37" r="3.2" fill="#1e293b"/>
+      <circle cx="40" cy="37" r="3.2" fill="#1e293b"/>
+      <path d="M26 45 Q32 50 38 45" fill="none" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+    </svg>`;
+
+  // === 2. 理論最高分資料表 (n = 6 ~ 60) ===
+  const OPT_MAP = {
+    6:15, 7:17, 8:21, 9:30, 10:40, 11:44, 12:50, 13:52, 14:66, 15:81,
+    16:89, 17:93, 18:111, 19:113, 20:124, 21:144, 22:166, 23:170, 24:182, 25:198,
+    26:224, 27:251, 28:279, 29:285, 30:301, 31:303, 32:319, 33:352, 34:386, 35:418,
+    36:442, 37:448, 38:486, 39:503, 40:525, 41:529, 42:571, 43:573, 44:617, 45:660,
+    46:706, 47:710, 48:734, 49:758, 50:808, 51:833, 52:885, 53:891, 54:940, 55:981,
+    56:1017, 57:1040, 58:1098, 59:1104, 60:1137
+  };
+
+  const SAMPLE_SEQS = {
+    10: [7, 9, 6, 10, 8],
+    12: [11, 10, 9, 8, 12],
+    15: [13, 9, 15, 10, 14, 8, 12],
+    20: [19, 15, 10, 20, 16, 14, 12, 18],
+    24: [23, 9, 21, 15, 14, 22, 18, 16, 24, 20],
+    30: [29, 25, 15, 27, 21, 18, 30, 26, 22, 20, 28, 16, 24],
+    36: [31, 25, 35, 21, 33, 27, 22, 34, 28, 26, 20, 18, 36, 30, 24, 32],
+    40: [37, 25, 35, 21, 39, 33, 27, 26, 38, 34, 30, 20, 40, 32, 28, 24, 36],
+    50: [47, 49, 35, 21, 39, 33, 27, 45, 26, 46, 38, 34, 18, 42, 30, 50, 28, 44, 40, 36, 32, 48],
+    60: [59, 49, 35, 55, 33, 57, 51, 39, 38, 58, 52, 50, 46, 44, 30, 45, 28, 56, 42, 40, 60, 36, 54, 32, 48]
+  };
+
+  // === 3. 八大闖關關卡 ===
+  const CAMPAIGN_LEVELS = [
+    { id: 1, title: '第 1 關｜森林起點', mode: 'solo', n: 10, passDesc: '贏過怪獸（≥ 28 分）', passScore: 28, star2: 34, star3: 38 },
+    { id: 2, title: '第 2 關｜質數先鋒', mode: 'solo', n: 12, passDesc: '贏過怪獸（≥ 40 分）', passScore: 40, star2: 45, star3: 48 },
+    { id: 3, title: '第 3 關｜因數小屋', mode: 'solo', n: 15, passDesc: '贏過怪獸（≥ 61 分）', passScore: 61, star2: 70, star3: 77 },
+    { id: 4, title: '第 4 關｜初遇機器人', mode: 'ai', aiDiff: 'easy', n: 20, passDesc: '打敗初階機器人', star2Margin: 10, star3Margin: 22 },
+    { id: 5, title: '第 5 關｜寶藏洞穴', mode: 'solo', n: 24, passDesc: '贏過怪獸（≥ 151 分）', passScore: 151, star2: 165, star3: 174 },
+    { id: 6, title: '第 6 關｜數字城堡', mode: 'solo', n: 30, passDesc: '贏過怪獸（≥ 233 分）', passScore: 233, star2: 268, star3: 286 },
+    { id: 7, title: '第 7 關｜大師機器人', mode: 'ai', aiDiff: 'hard', n: 30, passDesc: '打敗大師機器人', star2Margin: 15, star3Margin: 30 },
+    { id: 8, title: '第 8 關｜魔因數之巔', mode: 'solo', n: 40, passDesc: '贏過怪獸（≥ 411 分）', passScore: 411, star2: 465, star3: 500 }
+  ];
+
+  // === 4. LocalStorage 儲存 ===
+  const LS = {
+    profile: 'factorKids_profile_v1',
+    campaign: 'factorKids_campaign_v1',
+    soloBest: 'factorKids_soloBest_v1',
+    lb: 'factorKids_lb_v1'
+  };
+  const loadJSON = (k, fb) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch { return fb; } };
+  const saveJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+  let profile = loadJSON(LS.profile, { cls: '', seat: '', name: '' });
+  let campaignData = loadJSON(LS.campaign, { unlockedMax: 1, stars: {}, best: {} });
+  let soloBestMap = loadJSON(LS.soloBest, {});
+  let lbData = loadJSON(LS.lb, { solo: [], campaign: [], ai: [] });
+
+  // === 5. 輕快童趣音效 (Web Audio API) ===
+  let soundOn = true;
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let audioCtx = null;
+  function beep(freq, type = 'triangle', dur = 0.11, delay = 0) {
+    if (!soundOn) return;
+    try {
+      if (!audioCtx) audioCtx = new AudioCtx();
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+      g.gain.setValueAtTime(0.11, audioCtx.currentTime + delay);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + dur);
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(audioCtx.currentTime + delay);
+      osc.stop(audioCtx.currentTime + delay + dur);
+    } catch {}
+  }
+  const sfxSelect = () => beep(520, 'sine', 0.06);
+  const sfxGood = () => { beep(523.25, 'triangle', 0.09, 0); beep(783.99, 'triangle', 0.12, 0.07); };
+  const sfxBad = () => { beep(240, 'sawtooth', 0.2, 0); beep(165, 'sawtooth', 0.26, 0.14); };
+  const sfxWin = () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => beep(f, 'triangle', 0.14, i * 0.09));
+  const sfxLose = () => [392, 349.23, 311.13, 261.63].forEach((f, i) => beep(f, 'sine', 0.16, i * 0.11));
+
+  // === 6. 遊戲核心狀態 ===
+  const isTouchDevice = () =>
+    window.matchMedia('(pointer: coarse)').matches ||
+    ('ontouchstart' in window && navigator.maxTouchPoints > 0);
+
+  const state = {
+    n: 20,
+    mode: 'solo',        // solo | ai | pvp
+    aiDifficulty: 'easy',// easy | hard
+    ruleMode: 'penalty', // penalty | strict
+    hintMode: 'all',     // all | factors-only | none
+    confirmMode: 'auto', // auto | on | off
+    activeCampaignId: null,
+    pool: new Set(),
+    p1Cards: [],         // 左邊牌堆（依拿取順序保存，方便顯示算式）
+    p2Cards: [],         // 右邊牌堆
+    confiscatedSet: new Set(),
+    newestLeft: new Set(),
+    newestRight: new Set(),
+    pendingPick: null,
+    records: [],
+    turn: 1,
+    gameOver: false,
+    submittedLb: false,
+    aiThinking: false,
+    aiTimer: null
+  };
+
+  let undoStack = [];
+  let currentLbTab = 'solo';
+
+  const el = {
+    profileMini: document.getElementById('profileMini'),
+    modePills: document.getElementById('modePills'),
+    sizePills: document.getElementById('sizePills'),
+    campaignStrip: document.getElementById('campaignStrip'),
+    campaignStripText: document.getElementById('campaignStripText'),
+    btnLeaveCampaign: document.getElementById('btnLeaveCampaign'),
+    bubbleBar: document.getElementById('bubbleBar'),
+    bubbleIcon: document.getElementById('bubbleIcon'),
+    bubbleText: document.getElementById('bubbleText'),
+    bubbleActions: document.getElementById('bubbleActions'),
+    btnCancelConfirm: document.getElementById('btnCancelConfirm'),
+    btnDoConfirm: document.getElementById('btnDoConfirm'),
+    chestLeft: document.getElementById('chestLeft'),
+    chestRight: document.getElementById('chestRight'),
+    avatarLeft: document.getElementById('avatarLeft'),
+    avatarRight: document.getElementById('avatarRight'),
+    nameLeft: document.getElementById('nameLeft'),
+    nameRight: document.getElementById('nameRight'),
+    scoreBoxLeft: document.getElementById('scoreBoxLeft'),
+    scoreBoxRight: document.getElementById('scoreBoxRight'),
+    scoreLeft: document.getElementById('scoreLeft'),
+    scoreRight: document.getElementById('scoreRight'),
+    deltaLeft: document.getElementById('deltaLeft'),
+    deltaRight: document.getElementById('deltaRight'),
+    goalMini: document.getElementById('goalMini'),
+    goalRatioText: document.getElementById('goalRatioText'),
+    goalFill: document.getElementById('goalFill'),
+    goalPctText: document.getElementById('goalPctText'),
+    goalBestText: document.getElementById('goalBestText'),
+    countLeft: document.getElementById('countLeft'),
+    countRight: document.getElementById('countRight'),
+    trayLeft: document.getElementById('trayLeft'),
+    trayRight: document.getElementById('trayRight'),
+    trayRightTitle: document.getElementById('trayRightTitle'),
+    formulaLeft: document.getElementById('formulaLeft'),
+    formulaRight: document.getElementById('formulaRight'),
+    poolMaxLabel: document.getElementById('poolMaxLabel'),
+    cardsGrid: document.getElementById('cardsGrid'),
+    poolInfo: document.getElementById('poolInfo'),
+    btnHintTip: document.getElementById('btnHintTip'),
+    btnUndo: document.getElementById('btnUndo'),
+    btnRestart: document.getElementById('btnRestart'),
+    btnCampaign: document.getElementById('btnCampaign'),
+    btnLeaderboard: document.getElementById('btnLeaderboard'),
+    btnHelp: document.getElementById('btnHelp'),
+    btnSettings: document.getElementById('btnSettings'),
+    btnSound: document.getElementById('btnSound'),
+    // Modals
+    helpModal: document.getElementById('helpModal'),
+    btnCloseHelp: document.getElementById('btnCloseHelp'),
+    settingsModal: document.getElementById('settingsModal'),
+    settingTabs: document.getElementById('settingTabs'),
+    settingPaneOpts: document.getElementById('settingPaneOpts'),
+    settingPaneLog: document.getElementById('settingPaneLog'),
+    inputClass: document.getElementById('inputClass'),
+    inputSeat: document.getElementById('inputSeat'),
+    inputName: document.getElementById('inputName'),
+    confirmMode: document.getElementById('confirmMode'),
+    ruleMode: document.getElementById('ruleMode'),
+    aiDifficulty: document.getElementById('aiDifficulty'),
+    hintMode: document.getElementById('hintMode'),
+    customMaxN: document.getElementById('customMaxN'),
+    btnApplyCustomN: document.getElementById('btnApplyCustomN'),
+    btnSaveSettings: document.getElementById('btnSaveSettings'),
+    logSummaryText: document.getElementById('logSummaryText'),
+    btnCopyLog: document.getElementById('btnCopyLog'),
+    recordBody: document.getElementById('recordBody'),
+    campaignModal: document.getElementById('campaignModal'),
+    campaignGrid: document.getElementById('campaignGrid'),
+    campaignModalStars: document.getElementById('campaignModalStars'),
+    btnUnlockAll: document.getElementById('btnUnlockAll'),
+    btnCloseCampaign: document.getElementById('btnCloseCampaign'),
+    leaderboardModal: document.getElementById('leaderboardModal'),
+    lbTabs: document.getElementById('lbTabs'),
+    lbFilterRow: document.getElementById('lbFilterRow'),
+    lbFilterN: document.getElementById('lbFilterN'),
+    lbHead: document.getElementById('lbHead'),
+    lbBody: document.getElementById('lbBody'),
+    btnExportCsv: document.getElementById('btnExportCsv'),
+    btnClearLb: document.getElementById('btnClearLb'),
+    btnCloseLb: document.getElementById('btnCloseLb'),
+    quickNameModal: document.getElementById('quickNameModal'),
+    qClass: document.getElementById('qClass'),
+    qSeat: document.getElementById('qSeat'),
+    qName: document.getElementById('qName'),
+    qNameError: document.getElementById('qNameError'),
+    btnViewLbNow: document.getElementById('btnViewLbNow'),
+    submitLbNote: document.getElementById('submitLbNote'),
+    btnCancelQuickName: document.getElementById('btnCancelQuickName'),
+    btnConfirmQuickName: document.getElementById('btnConfirmQuickName'),
+    resultModal: document.getElementById('resultModal'),
+    resultTitle: document.getElementById('resultTitle'),
+    resultStars: document.getElementById('resultStars'),
+    resLeftName: document.getElementById('resLeftName'),
+    resRightName: document.getElementById('resRightName'),
+    resLeftScore: document.getElementById('resLeftScore'),
+    resRightScore: document.getElementById('resRightScore'),
+    resultDetail: document.getElementById('resultDetail'),
+    optRevealArea: document.getElementById('optRevealArea'),
+    btnRevealSeq: document.getElementById('btnRevealSeq'),
+    sampleSeqBox: document.getElementById('sampleSeqBox'),
+    submitLbArea: document.getElementById('submitLbArea'),
+    btnSubmitLb: document.getElementById('btnSubmitLb'),
+    btnCloseResult: document.getElementById('btnCloseResult'),
+    btnPlayAgain: document.getElementById('btnPlayAgain'),
+    btnNextLevel: document.getElementById('btnNextLevel')
+  };
+
+  const sum = arr => arr.reduce((a, b) => a + b, 0);
+
+  function isDoubleTapActive() {
+    if (state.confirmMode === 'on') return true;
+    if (state.confirmMode === 'off') return false;
+    return isTouchDevice();
+  }
+
+  function isPrime(num) {
+    if (num < 2) return false;
+    for (let i = 2; i * i <= num; i++) if (num % i === 0) return false;
+    return true;
+  }
+
+  function largestPrime(n) {
+    for (let i = n; i >= 2; i--) if (isPrime(i)) return i;
+    return 2;
+  }
+
+  function getFactors(x, poolSet = state.pool) {
+    const out = [];
+    for (let i = 1; i <= Math.floor(x / 2); i++) {
+      if (x % i === 0 && poolSet.has(i)) out.push(i);
+    }
+    return out;
+  }
+
+  function hasAnyLegal(poolSet = state.pool) {
+    for (const v of poolSet) if (getFactors(v, poolSet).length > 0) return true;
+    return false;
+  }
+
+  function playerLabel() {
+    if (profile.name) return profile.name;
+    return state.mode === 'pvp' ? '藍隊勇者' : '小勇者';
+  }
+
+  function opponentLabel() {
+    if (state.mode === 'solo') return '魔因數怪獸';
+    if (state.mode === 'ai') return state.aiDifficulty === 'hard' ? '大師機器人' : '初階機器人';
+    return '紅隊勇者';
+  }
+
+  function formatFullProfile() {
+    const parts = [];
+    if (profile.cls) parts.push(profile.cls);
+    if (profile.seat) parts.push(`${profile.seat}號`);
+    if (profile.name) parts.push(profile.name);
+    return parts.join(' ');
+  }
+
+  function getTotalStars() {
+    return Object.values(campaignData.stars || {}).reduce((a, b) => a + b, 0);
+  }
+
+  // === 7. 飛行卡片視覺動畫（從中間牌池飛進左／右寶藏箱） ===
+  function launchFlyAnimations(chosenNum, factorNums, actorTurn) {
+    const targetActorBox = actorTurn === 1 ? el.trayLeft : el.trayRight;
+    const targetOppBox = actorTurn === 1 ? el.trayRight : el.trayLeft;
+    const actorClass = actorTurn === 1 ? 'fly-left' : 'fly-right';
+    const oppClass = actorTurn === 1 ? 'fly-right' : 'fly-left';
+
+    const animateOne = (num, destEl, cls, delayMs) => {
+      const srcEl = el.cardsGrid.querySelector(`.card-slot[data-num="${num}"]`);
+      if (!srcEl || !destEl) return;
+      const sRect = srcEl.getBoundingClientRect();
+      const dRect = destEl.getBoundingClientRect();
+      const ghost = document.createElement('div');
+      ghost.className = `flying-card ${cls}`;
+      ghost.textContent = num;
+      ghost.style.width = `${sRect.width}px`;
+      ghost.style.height = `${sRect.height}px`;
+      ghost.style.left = `${sRect.left}px`;
+      ghost.style.top = `${sRect.top}px`;
+      document.body.appendChild(ghost);
+
+      const dx = (dRect.left + dRect.width / 2) - (sRect.left + sRect.width / 2);
+      const dy = (dRect.top + Math.min(48, dRect.height / 2)) - (sRect.top + sRect.height / 2);
+
+      setTimeout(() => {
+        ghost.style.transform = `translate(${dx}px, ${dy}px) scale(0.58)`;
+        ghost.style.opacity = '0.2';
+      }, 20 + delayMs);
+
+      setTimeout(() => ghost.remove(), 480 + delayMs);
+    };
+
+    if (chosenNum !== null) animateOne(chosenNum, targetActorBox, actorClass, 0);
+    factorNums.forEach((f, idx) => animateOne(f, targetOppBox, oppClass, 40 + idx * 35));
+  }
+
+  function flashScoreDelta(side, addVal) {
+    if (!addVal) return;
+    const numEl = side === 1 ? el.scoreLeft : el.scoreRight;
+    const deltaEl = side === 1 ? el.deltaLeft : el.deltaRight;
+    numEl.classList.remove('pop');
+    void numEl.offsetWidth;
+    numEl.classList.add('pop');
+    setTimeout(() => numEl.classList.remove('pop'), 260);
+
+    deltaEl.textContent = `+${addVal}`;
+    deltaEl.classList.add('show');
+    setTimeout(() => deltaEl.classList.remove('show'), 1100);
+  }
+
+  function spawnConfetti() {
+    const colors = ['#38bdf8', '#facc15', '#fb7185', '#34d399', '#a78bfa', '#fb923c'];
+    for (let i = 0; i < 42; i++) {
+      const p = document.createElement('div');
+      p.className = 'confetti-piece';
+      p.style.left = `${Math.random() * 100}vw`;
+      p.style.background = colors[i % colors.length];
+      p.style.animationDelay = `${Math.random() * 0.5}s`;
+      p.style.animationDuration = `${1.6 + Math.random() * 1.1}s`;
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 3000);
+    }
+  }
+
+  // === 8. 精靈泡泡引導與雙擊確認 ===
+  function setBubble(icon, html, mode = 'normal', confirmBtnText = '', confirmDanger = false) {
+    el.bubbleIcon.textContent = icon;
+    el.bubbleText.innerHTML = html;
+    el.bubbleBar.classList.remove('mode-confirm', 'mode-danger');
+    if (mode === 'confirm') {
+      el.bubbleBar.classList.add('mode-confirm');
+      el.bubbleActions.style.display = 'flex';
+      el.btnDoConfirm.textContent = confirmBtnText || '✅ 就拿這張！';
+      el.btnDoConfirm.className = confirmDanger ? 'toy-btn toy-pink' : 'toy-btn toy-blue';
+    } else if (mode === 'danger') {
+      el.bubbleBar.classList.add('mode-danger');
+      el.bubbleActions.style.display = confirmBtnText ? 'flex' : 'none';
+      if (confirmBtnText) {
+        el.btnDoConfirm.textContent = confirmBtnText;
+        el.btnDoConfirm.className = 'toy-btn toy-pink';
+      }
+    } else {
+      el.bubbleActions.style.display = 'none';
+    }
+  }
+
+  function setDefaultTurnBubble() {
+    if (state.gameOver) return;
+    const dbl = isDoubleTapActive();
+    const tapHint = dbl ? '（點第 1 下偷看因數，再點一次確定！）' : '';
+    if (state.records.length === 0) {
+      setBubble(
+        '🧚‍♂️',
+        `哈囉 <strong>${playerLabel()}</strong>！點一張中間的牌，它會飛到<span class="em-blue">左邊給你</span>，它的因數會飛到<span class="em-red">右邊給${opponentLabel()}</span>！${tapHint}`
+      );
+      return;
+    }
+    if (state.turn === 1) {
+      setBubble('✨', `輪到 <span class="em-blue">${playerLabel()}</span> 選牌囉！${tapHint}`);
+    } else {
+      setBubble(state.mode === 'ai' ? '🤖' : '🔥', `輪到 <span class="em-red">${opponentLabel()}</span> 選牌！`);
+    }
+  }
+
+  function clearPending() {
+    state.pendingPick = null;
+    clearGlowFactors();
+    document.querySelectorAll('.card-slot.is-pending').forEach(c => c.classList.remove('is-pending', 'is-danger'));
+    if (!state.gameOver) setDefaultTurnBubble();
+  }
+
+  function glowFactors(factors) {
+    document.querySelectorAll('.card-slot').forEach(c => {
+      const v = parseInt(c.dataset.num, 10);
+      c.classList.toggle('is-factor-glow', factors.includes(v));
+    });
+  }
+
+  function clearGlowFactors() {
+    document.querySelectorAll('.card-slot.is-factor-glow').forEach(c => c.classList.remove('is-factor-glow'));
+  }
+
+  function setPending(num) {
+    state.pendingPick = num;
+    document.querySelectorAll('.card-slot.is-pending').forEach(c => c.classList.remove('is-pending', 'is-danger'));
+    clearGlowFactors();
+
+    const factors = getFactors(num);
+    const isDanger = factors.length === 0;
+    const cardEl = el.cardsGrid.querySelector(`.card-slot[data-num="${num}"]`);
+    if (cardEl) {
+      cardEl.classList.add('is-pending');
+      if (isDanger) cardEl.classList.add('is-danger');
+    }
+
+    if (state.hintMode !== 'none') glowFactors(factors);
+
+    if (isDanger) {
+      setBubble(
+        '🚨',
+        `小心！<strong>${num}</strong> 在中間已經沒有因數了！如果選它，<span class="em-red">剩下的全部牌都會送給${opponentLabel()}</span>喔！`,
+        'danger',
+        `💥 確定選 ${num}`,
+        true
+      );
+    } else if (state.hintMode === 'none') {
+      setBubble('🤔', `你預選了 <strong>${num}</strong>（盲算模式不提示因數），確定要拿這張嗎？`, 'confirm', `✅ 就拿 ${num}！`);
+    } else {
+      const fSum = sum(factors);
+      const actorSide = state.turn === 1 ? '左邊' : '右邊';
+      const oppSide = state.turn === 1 ? '右邊' : '左邊';
+      setBubble(
+        '👀',
+        `預選 <strong>${num}</strong>：${actorSide}得 <span class="em-blue">+${num}</span> 分，${oppSide}會拿走因數 <strong>${factors.join('、')}</strong>（共 <span class="em-red">+${fSum}</span> 分）！`,
+        'confirm',
+        `✅ 就拿 ${num}！`
+      );
+    }
+    sfxSelect();
+  }
+
+  // === 9. 畫面渲染 ===
+  function renderCharactersAndHeader() {
+    el.avatarLeft.innerHTML = SVG_HERO;
+    el.avatarRight.innerHTML = state.mode === 'solo' ? SVG_MONSTER : (state.mode === 'ai' ? SVG_ROBOT : SVG_RIVAL);
+    el.nameLeft.textContent = playerLabel();
+    el.nameRight.textContent = opponentLabel();
+    el.trayRightTitle.textContent = state.mode === 'solo' ? '👾 怪獸收走的因數' : (state.mode === 'ai' ? '🤖 機器人拿到的牌' : '🔴 紅隊拿到的牌');
+
+    const fullP = formatFullProfile();
+    const dblTxt = isDoubleTapActive() ? '🛡️ 防誤觸雙擊' : '⚡ 單擊選牌';
+    el.profileMini.textContent = `${fullP ? `選手：${fullP}` : '訪客冒險中'}｜⭐ ${getTotalStars()}/${CAMPAIGN_LEVELS.length * 3}｜${dblTxt}`;
+
+    // 同步頂部模式與數字按鈕 active 樣式
+    el.modePills.querySelectorAll('.pill-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === state.mode));
+    el.sizePills.querySelectorAll('.size-btn').forEach(b => b.classList.toggle('active', parseInt(b.dataset.n, 10) === state.n));
+
+    if (state.activeCampaignId) {
+      const lv = CAMPAIGN_LEVELS.find(l => l.id === state.activeCampaignId);
+      el.campaignStrip.classList.add('visible');
+      el.campaignStripText.textContent = `🗺️ 正在挑戰：${lv.title}（過關條件：${lv.passDesc}）`;
+    } else {
+      el.campaignStrip.classList.remove('visible');
+    }
+  }
+
+  function renderTray(container, cards, side) {
+    container.innerHTML = '';
+    if (cards.length === 0) {
+      container.innerHTML = `<div class="loot-empty">${side === 1 ? '選一張牌就會飛來這裡喔！' : '對手拿到的牌會集中到這裡！'}</div>`;
+      return;
+    }
+    const newestSet = side === 1 ? state.newestLeft : state.newestRight;
+    cards.forEach(num => {
+      const chip = document.createElement('span');
+      chip.className = 'loot-chip';
+      if (state.confiscatedSet.has(num)) {
+        chip.classList.add(side === 1 ? 'chip-confiscated-p1' : 'chip-confiscated');
+        chip.title = '結算沒收牌';
+      } else {
+        chip.classList.add(side === 1 ? 'chip-p1' : 'chip-p2');
+        if (newestSet.has(num)) chip.classList.add('is-new');
+      }
+      chip.textContent = num;
+      container.appendChild(chip);
+    });
+    // 自動捲動到最新拿到的牌
+    container.scrollTop = container.scrollHeight;
+  }
+
+  function renderFormula(elBox, cards, total) {
+    if (cards.length === 0) {
+      elBox.textContent = '算式：尚未拿牌';
+      return;
+    }
+    elBox.innerHTML = `<strong>算式：</strong>${cards.join(' + ')} = <strong>${total}</strong>`;
+    elBox.scrollTop = elBox.scrollHeight;
+  }
+
+  function render() {
+    renderCharactersAndHeader();
+
+    const s1 = sum(state.p1Cards);
+    const s2 = sum(state.p2Cards);
+    el.scoreLeft.textContent = s1;
+    el.scoreRight.textContent = s2;
+    el.countLeft.textContent = `${state.p1Cards.length} 張`;
+    el.countRight.textContent = `${state.p2Cards.length} 張`;
+
+    el.chestLeft.classList.toggle('my-turn', !state.gameOver && state.turn === 1);
+    el.chestRight.classList.toggle('my-turn', !state.gameOver && state.turn === 2);
+
+    // 單人模式滿分目標條
+    if (state.mode === 'solo' && OPT_MAP[state.n]) {
+      const opt = OPT_MAP[state.n];
+      const pct = Math.min(100, (s1 / opt) * 100);
+      el.goalMini.classList.add('visible');
+      el.goalRatioText.textContent = `${s1} / ${opt} 分`;
+      el.goalFill.style.width = `${pct}%`;
+      el.goalPctText.textContent = `達成 ${pct.toFixed(0)}%`;
+      el.goalBestText.textContent = soloBestMap[state.n] ? `最高 ${soloBestMap[state.n]} 分` : '最高：—';
+    } else {
+      el.goalMini.classList.remove('visible');
+    }
+
+    // 繪製左右兩側收藏牌堆與加總算式
+    renderTray(el.trayLeft, state.p1Cards, 1);
+    renderTray(el.trayRight, state.p2Cards, 2);
+    renderFormula(el.formulaLeft, state.p1Cards, s1);
+    renderFormula(el.formulaRight, state.p2Cards, s2);
+
+    // 中間牌池資訊
+    el.poolMaxLabel.textContent = state.n;
+    const poolArr = [...state.pool];
+    el.poolInfo.textContent = `場上還剩 ${poolArr.length} 張牌（總和 ${sum(poolArr)} 分）`;
+
+    // 繪製中間牌池
+    el.cardsGrid.innerHTML = '';
+    const p1Set = new Set(state.p1Cards);
+
+    for (let i = 1; i <= state.n; i++) {
+      const slot = document.createElement('div');
+      slot.className = 'card-slot';
+      slot.dataset.num = i;
+
+      if (!state.pool.has(i)) {
+        const isLeft = p1Set.has(i);
+        slot.classList.add('is-empty', isLeft ? 'gone-left' : 'gone-right');
+        slot.innerHTML = `<span class="slot-mini-arrow">${isLeft ? '←' : '→'}</span>${i}`;
+      } else {
+        slot.textContent = i;
+        const factors = getFactors(i);
+        if (state.hintMode === 'all') {
+          if (factors.length > 0) {
+            slot.classList.add('active-good');
+          } else {
+            slot.classList.add('active-sleep');
+            if (state.ruleMode === 'strict') slot.classList.add('locked');
+          }
+        } else {
+          slot.classList.add('active-neutral');
+        }
+
+        slot.addEventListener('mouseenter', () => {
+          if (state.gameOver || state.pendingPick !== null || state.aiThinking) return;
+          if (state.hintMode === 'none') return;
+          const facs = getFactors(i);
+          glowFactors(facs);
+          if (state.hintMode === 'all') {
+            if (facs.length > 0) {
+              const actorSide = state.turn === 1 ? '左邊' : '右邊';
+              const oppSide = state.turn === 1 ? '右邊' : '左邊';
+              setBubble('👀', `如果選 <strong>${i}</strong>：${actorSide}得 <span class="em-blue">+${i}</span> 分，${oppSide}拿走因數 <strong>${facs.join('、')}</strong>（共 <span class="em-red">+${sum(facs)}</span> 分）！`);
+            } else if (state.ruleMode === 'strict') {
+              setBubble('🚫', `<strong>${i}</strong> 已經沒有因數留在場上了，不能選這張喔！`);
+            } else {
+              setBubble('⚠️', `小心！<strong>${i}</strong> 已經沒有因數了！選它會把剩下的牌全部送給對手喔！`, 'danger');
+            }
+          }
+        });
+
+        slot.addEventListener('mouseleave', () => {
+          if (state.gameOver || state.pendingPick !== null || state.aiThinking) return;
+          clearGlowFactors();
+          setDefaultTurnBubble();
+        });
+
+        slot.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          if (state.gameOver || state.aiThinking) return;
+          if (state.mode === 'ai' && state.turn === 2) return;
+          handleCardTap(i);
+        });
+      }
+
+      el.cardsGrid.appendChild(slot);
+    }
+
+    renderRecordsTable();
+  }
+
+  // === 10. 玩家互動與出牌執行 ===
+  function saveSnapshot() {
+    undoStack.push({
+      pool: [...state.pool],
+      p1Cards: [...state.p1Cards],
+      p2Cards: [...state.p2Cards],
+      confiscated: [...state.confiscatedSet],
+      newestLeft: [...state.newestLeft],
+      newestRight: [...state.newestRight],
+      records: JSON.parse(JSON.stringify(state.records)),
+      turn: state.turn,
+      gameOver: state.gameOver,
+      submittedLb: state.submittedLb
+    });
+    el.btnUndo.disabled = undoStack.length === 0;
+  }
+
+  function undoMove() {
+    if (undoStack.length === 0) return;
+    if (state.aiTimer) { clearTimeout(state.aiTimer); state.aiTimer = null; state.aiThinking = false; }
+    state.pendingPick = null;
+    const snap = undoStack.pop();
+    state.pool = new Set(snap.pool);
+    state.p1Cards = snap.p1Cards;
+    state.p2Cards = snap.p2Cards;
+    state.confiscatedSet = new Set(snap.confiscated);
+    state.newestLeft = new Set(snap.newestLeft);
+    state.newestRight = new Set(snap.newestRight);
+    state.records = snap.records;
+    state.turn = snap.turn;
+    state.gameOver = snap.gameOver;
+    state.submittedLb = snap.submittedLb;
+    el.resultModal.classList.remove('open');
+    el.btnUndo.disabled = undoStack.length === 0;
+    render();
+    setDefaultTurnBubble();
+  }
+
+  function handleCardTap(chosen) {
+    const facs = getFactors(chosen);
+    if (state.ruleMode === 'strict' && facs.length === 0) {
+      clearPending();
+      sfxBad();
+      setBubble('🚫', `<strong>${chosen}</strong> 已經沒有因數在場上了，請改選黃色的數字牌喔！`, 'danger');
+      return;
+    }
+
+    if (isDoubleTapActive()) {
+      if (state.pendingPick === chosen) {
+        state.pendingPick = null;
+        saveSnapshot();
+        executeMove(chosen);
+      } else {
+        setPending(chosen);
+      }
+      return;
+    }
+
+    saveSnapshot();
+    executeMove(chosen);
+  }
+
+  function executeMove(chosen) {
+    if (state.gameOver || !state.pool.has(chosen)) return;
+    state.pendingPick = null;
+    clearGlowFactors();
+
+    const facs = getFactors(chosen);
+    const actor = state.turn;
+    const opp = actor === 1 ? 2 : 1;
+    const actorArr = actor === 1 ? state.p1Cards : state.p2Cards;
+    const oppArr = actor === 1 ? state.p2Cards : state.p1Cards;
+    const actorName = actor === 1 ? playerLabel() : opponentLabel();
+    const oppName = opp === 1 ? playerLabel() : opponentLabel();
+    const stepNum = state.records.filter(r => !r.isPenalty).length + 1;
+
+    state.newestLeft.clear();
+    state.newestRight.clear();
+
+    // 狀況 A：選到沒因數的牌 -> 剩餘牌全飛去對手那邊！
+    if (facs.length === 0) {
+      sfxBad();
+      const rem = [...state.pool].sort((a, b) => a - b);
+      launchFlyAnimations(null, rem, actor);
+      rem.forEach(v => {
+        oppArr.push(v);
+        state.confiscatedSet.add(v);
+        if (opp === 1) state.newestLeft.add(v);
+        else state.newestRight.add(v);
+      });
+      state.pool.clear();
+      const remSum = sum(rem);
+      state.records.push({
+        isPenalty: true, step: stepNum, actorName, pick: chosen, factors: [], oppGain: remSum,
+        note: `${chosen} 沒因數了！${oppName} 沒收全部 ${rem.length} 張牌（+${remSum}）`
+      });
+      flashScoreDelta(opp, remSum);
+      setBubble('💥', `哎呀！<strong>${chosen}</strong> 沒有因數了！${oppName} 一口氣收走剩下的 ${rem.length} 張牌（共 +${remSum} 分）！`, 'danger');
+      finishGame();
+      return;
+    }
+
+    // 狀況 B：正常取牌 -> 飛行特效 + 分流左右
+    sfxGood();
+    launchFlyAnimations(chosen, facs, actor);
+
+    state.pool.delete(chosen);
+    actorArr.push(chosen);
+    if (actor === 1) state.newestLeft.add(chosen);
+    else state.newestRight.add(chosen);
+
+    facs.forEach(f => {
+      state.pool.delete(f);
+      oppArr.push(f);
+      if (opp === 1) state.newestLeft.add(f);
+      else state.newestRight.add(f);
+    });
+
+    const fSum = sum(facs);
+    state.records.push({
+      isPenalty: false, step: stepNum, actorName, pick: chosen, factors: facs, oppGain: fSum
+    });
+
+    flashScoreDelta(actor, chosen);
+    flashScoreDelta(opp, fSum);
+
+    if (state.pool.size === 0) {
+      finishGame();
+      return;
+    }
+
+    // 檢查場上是否已經沒有任何可選牌
+    if (!hasAnyLegal()) {
+      const rem = [...state.pool].sort((a, b) => a - b);
+      const remSum = sum(rem);
+      // 單人模式：剩餘歸怪獸(2)；雙人/機器人模式：對手無牌可出，剩餘歸剛出牌者(actor)
+      const receiver = state.mode === 'solo' ? 2 : actor;
+      const receiverArr = receiver === 1 ? state.p1Cards : state.p2Cards;
+      const receiverName = receiver === 1 ? playerLabel() : opponentLabel();
+
+      // 稍微延遲 260ms 讓最後剩餘牌飛向得主
+      setTimeout(() => launchFlyAnimations(null, rem, receiver === 1 ? 2 : 1), 220);
+
+      rem.forEach(v => {
+        receiverArr.push(v);
+        state.confiscatedSet.add(v);
+        if (receiver === 1) state.newestLeft.add(v);
+        else state.newestRight.add(v);
+      });
+      state.pool.clear();
+
+      state.records.push({
+        isPenalty: true, step: stepNum + 1, actorName: '結束沒收', pick: null, factors: [], oppGain: remSum,
+        note: `剩下的 ${rem.length} 張牌 [${rem.join(', ')}] 都沒因數了，全歸 ${receiverName}（+${remSum}）`
+      });
+      flashScoreDelta(receiver, remSum);
+      setBubble('🏁', `剩下的牌都沒有因數了！全部 ${rem.length} 張牌（共 +${remSum} 分）歸 <strong>${receiverName}</strong>！`);
+      finishGame();
+      return;
+    }
+
+    // 單人模式繼續由玩家選牌
+    if (state.mode === 'solo') {
+      render();
+      const diff = chosen - fSum;
+      const msg = diff > 0
+        ? `太棒了！你拿到 <span class="em-blue">+${chosen}</span> 分，怪獸拿走因數 ${facs.join('、')}（+${fSum}），這回合多賺 <span class="em-gold">+${diff}</span> 分！`
+        : `你拿到 <span class="em-blue">+${chosen}</span> 分，但怪獸拿走了因數 ${facs.join('、')}（<span class="em-red">+${fSum}</span>）喔！下一張挑因數少一點的大牌吧！`;
+      setBubble(diff > 0 ? '🎉' : '😮', msg);
+      return;
+    }
+
+    // 雙人 / 機器人模式：換邊
+    state.turn = opp;
+    render();
+
+    if (state.mode === 'ai' && state.turn === 2) {
+      state.aiThinking = true;
+      setBubble('🤖', `${opponentLabel()} 正在傷腦筋要拿哪一張...`);
+      state.aiTimer = setTimeout(() => {
+        state.aiTimer = null;
+        const aiPick = chooseAiMove(state.aiDifficulty === 'hard');
+        state.aiThinking = false;
+        executeMove(aiPick);
+      }, 750);
+    } else {
+      setDefaultTurnBubble();
+    }
+  }
+
+  // === 11. 機器人 AI ===
+  function chooseAiMove(isHard) {
+    const candidates = [...state.pool];
+    const legals = candidates.filter(x => getFactors(x).length > 0);
+    if (legals.length === 0) return Math.min(...candidates);
+
+    if (!isHard) {
+      let best = legals[0], bestDiff = -Infinity;
+      for (const x of legals) {
+        const d = x - sum(getFactors(x));
+        if (d > bestDiff) { bestDiff = d; best = x; }
+      }
+      return best;
+    }
+
+    let best = legals[0], bestScore = -Infinity;
+    for (const x of legals) {
+      const f = getFactors(x);
+      const myGain = x - sum(f);
+      const nextPool = new Set(state.pool);
+      nextPool.delete(x);
+      f.forEach(v => nextPool.delete(v));
+
+      let oppReply = 0;
+      if (nextPool.size > 0) {
+        const oppLegals = [...nextPool].filter(y => getFactors(y, nextPool).length > 0);
+        if (oppLegals.length === 0) {
+          oppReply = -sum([...nextPool]);
+        } else {
+          let maxO = -Infinity;
+          for (const y of oppLegals) {
+            const g = y - sum(getFactors(y, nextPool));
+            if (g > maxO) maxO = g;
+          }
+          oppReply = maxO;
+        }
+      }
+      const ev = myGain - oppReply * 0.85;
+      if (ev > bestScore) { bestScore = ev; best = x; }
+    }
+    return best;
+  }
+
+  // === 12. 結算流程 ===
+  function finishGame() {
+    state.gameOver = true;
+    const s1 = sum(state.p1Cards);
+    const s2 = sum(state.p2Cards);
+    const optVal = OPT_MAP[state.n];
+
+    if (state.mode === 'solo') {
+      if (!soloBestMap[state.n] || s1 > soloBestMap[state.n]) {
+        soloBestMap[state.n] = s1;
+        saveJSON(LS.soloBest, soloBestMap);
+      }
+    }
+
+    let starsEarned = 0;
+    let nextLevelId = null;
+    if (state.activeCampaignId) {
+      const lv = CAMPAIGN_LEVELS.find(l => l.id === state.activeCampaignId);
+      let cleared = false;
+      if (lv.mode === 'solo') {
+        if (s1 >= lv.passScore) {
+          cleared = true;
+          starsEarned = s1 >= lv.star3 ? 3 : (s1 >= lv.star2 ? 2 : 1);
+        }
+      } else if (s1 > s2) {
+        cleared = true;
+        const m = s1 - s2;
+        starsEarned = m >= lv.star3Margin ? 3 : (m >= lv.star2Margin ? 2 : 1);
+      }
+      if (cleared) {
+        campaignData.stars[lv.id] = Math.max(campaignData.stars[lv.id] || 0, starsEarned);
+        campaignData.best[lv.id] = Math.max(campaignData.best[lv.id] || 0, s1);
+        if (lv.id < CAMPAIGN_LEVELS.length && campaignData.unlockedMax <= lv.id) {
+          campaignData.unlockedMax = lv.id + 1;
+        }
+        saveJSON(LS.campaign, campaignData);
+        if (lv.id < CAMPAIGN_LEVELS.length) nextLevelId = lv.id + 1;
+      }
+    } else if (state.mode === 'solo' && optVal && s1 > s2) {
+      const r = s1 / optVal;
+      starsEarned = r >= 0.95 ? 3 : (r >= 0.85 ? 2 : 1);
+    }
+
+    render();
+
+    el.resLeftName.textContent = playerLabel();
+    el.resRightName.textContent = opponentLabel();
+    el.resLeftScore.textContent = s1;
+    el.resRightScore.textContent = s2;
+
+    if (state.mode === 'solo' && optVal && s1 === optVal) {
+      el.resultStars.textContent = '👑 滿分神人！⭐⭐⭐';
+    } else {
+      el.resultStars.textContent = starsEarned > 0 ? '⭐'.repeat(starsEarned) + '☆'.repeat(3 - starsEarned) : '';
+    }
+
+    if (s1 > s2) {
+      sfxWin();
+      spawnConfetti();
+      el.resultTitle.textContent = state.activeCampaignId ? '🎉 闖關成功！' : `🎉 ${playerLabel()} 贏了！`;
+      if (state.mode === 'solo' && optVal) {
+        el.resultDetail.textContent = `好厲害！你達到理論滿分（${optVal} 分）的 ${((s1 / optVal) * 100).toFixed(1)}%！`;
+      } else {
+        el.resultDetail.textContent = `太強了！你比${opponentLabel()}多出 ${s1 - s2} 分！`;
+      }
+    } else if (s2 > s1) {
+      sfxLose();
+      el.resultTitle.textContent = state.mode === 'pvp' ? `🎉 ${opponentLabel()} 獲勝！` : '💪 差一點點，再試一次！';
+      if (state.mode === 'solo' && optVal) {
+        el.resultDetail.textContent = `這關理論滿分是 ${optVal} 分，看看右邊斜線牌是哪些大數字被怪獸沒收了吧！`;
+      } else {
+        el.resultDetail.textContent = `只差 ${s2 - s1} 分！開局記得先搶最大的質數喔！`;
+      }
+    } else {
+      sfxWin();
+      el.resultTitle.textContent = '🤝 剛好平手！';
+      el.resultDetail.textContent = '兩邊總分一模一樣，再來一場決勝負！';
+    }
+
+    if (state.mode === 'solo' && SAMPLE_SEQS[state.n]) {
+      el.optRevealArea.style.display = 'block';
+      el.sampleSeqBox.classList.remove('open');
+      el.sampleSeqBox.innerHTML = `🌟 1～${state.n} 拿滿 <strong>${optVal} 分</strong>的一種走法：<br>${SAMPLE_SEQS[state.n].join(' → ')}`;
+    } else {
+      el.optRevealArea.style.display = 'none';
+    }
+
+    if (state.mode === 'pvp') {
+      el.submitLbArea.style.display = 'none';
+    } else {
+      el.submitLbArea.style.display = 'flex';
+      el.btnSubmitLb.disabled = false;
+      el.btnSubmitLb.textContent = '🏆 登錄到班級排行榜';
+      el.btnViewLbNow.style.display = 'none';
+      el.submitLbNote.style.display = 'none';
+    }
+
+    if (nextLevelId) {
+      el.btnNextLevel.style.display = 'inline-flex';
+      el.btnNextLevel.dataset.nextId = nextLevelId;
+    } else {
+      el.btnNextLevel.style.display = 'none';
+    }
+
+    setTimeout(() => el.resultModal.classList.add('open'), 520);
+  }
+
+  // === 13. 遊戲初始化與小提示 ===
+  function initGame(keepCampaign = false) {
+    if (state.aiTimer) { clearTimeout(state.aiTimer); state.aiTimer = null; }
+    if (!keepCampaign) state.activeCampaignId = null;
+
+    state.pool = new Set();
+    for (let i = 1; i <= state.n; i++) state.pool.add(i);
+    state.p1Cards = [];
+    state.p2Cards = [];
+    state.confiscatedSet = new Set();
+    state.newestLeft = new Set();
+    state.newestRight = new Set();
+    state.pendingPick = null;
+    state.records = [];
+    state.turn = 1;
+    state.gameOver = false;
+    state.submittedLb = false;
+    state.aiThinking = false;
+    undoStack = [];
+
+    el.btnUndo.disabled = true;
+    el.resultModal.classList.remove('open');
+    el.customMaxN.value = state.n;
+
+    render();
+    setDefaultTurnBubble();
+  }
+
+  function showSmartTip() {
+    if (state.gameOver) return;
+    const legals = [...state.pool].filter(x => getFactors(x).length > 0);
+    if (legals.length === 0) return;
+
+    if (state.pool.has(1)) {
+      const mp = largestPrime(state.n);
+      if (state.pool.has(mp)) {
+        setBubble('💡', `小提示：現在 <strong>1</strong> 還在場上！搶走最大質數 <strong>${mp}</strong>，你可以得 +${mp} 分，對手只能拿 1 分喔！`);
+        return;
+      }
+    }
+    const best = legals.sort((a, b) => (b - sum(getFactors(b))) - (a - sum(getFactors(a))))[0];
+    const facs = getFactors(best);
+    setBubble('💡', `小提示：看看數字 <strong>${best}</strong>，現在它留在場上的因數只有 <strong>${facs.join('、')}</strong>（共 ${sum(facs)} 分），選它很划算喔！`);
+  }
+
+  // === 14. 紀錄表、闖關、排行榜渲染 ===
+  function renderRecordsTable() {
+    const seq = state.records.filter(r => !r.isPenalty).map(r => r.pick);
+    el.logSummaryText.textContent = seq.length ? `出牌順序：${seq.join(' → ')}` : '尚未開始出牌';
+    el.recordBody.innerHTML = '';
+    if (state.records.length === 0) {
+      el.recordBody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:16px;">目前還沒有出牌紀錄</td></tr>`;
+      return;
+    }
+    [...state.records].reverse().forEach(r => {
+      const tr = document.createElement('tr');
+      if (r.isPenalty) {
+        tr.style.background = '#fff1f2';
+        tr.innerHTML = `<td>💥</td><td>${r.actorName}</td><td>${r.pick ?? '—'}</td><td colspan="2">${r.note}</td>`;
+      } else {
+        const d = r.pick - r.oppGain;
+        const dTxt = d > 0 ? `+${d}` : d < 0 ? `−${Math.abs(d)}` : '0';
+        tr.innerHTML = `<td>#${r.step}</td><td>${r.actorName}</td><td><strong>${r.pick}</strong></td><td>${r.factors.join('、')} (${r.oppGain})</td><td style="font-weight:800;color:${d >= 0 ? '#059669' : '#e11d48'};">${dTxt}</td>`;
+      }
+      el.recordBody.appendChild(tr);
+    });
+  }
+
+  function renderCampaignModal() {
+    el.campaignModalStars.textContent = `⭐ ${getTotalStars()} / ${CAMPAIGN_LEVELS.length * 3}`;
+    el.campaignGrid.innerHTML = '';
+    CAMPAIGN_LEVELS.forEach(lv => {
+      const unlocked = lv.id <= campaignData.unlockedMax;
+      const st = campaignData.stars[lv.id] || 0;
+      const best = campaignData.best[lv.id];
+      const div = document.createElement('div');
+      div.className = `level-card ${unlocked ? (st > 0 ? 'cleared' : 'unlocked') : 'locked'}`;
+      const modeName = lv.mode === 'solo' ? `單人打怪（1～${lv.n}）` : `${lv.aiDiff === 'hard' ? '大師' : '初階'}機器人（1～${lv.n}）`;
+      div.innerHTML = `
+        <div class="level-head">
+          <span>${unlocked ? '' : '🔒 '}${lv.title}</span>
+          <span style="color:#f59e0b;">${'⭐'.repeat(st)}${'☆'.repeat(3 - st)}</span>
+        </div>
+        <div class="level-meta">${modeName}</div>
+        <div class="level-meta">目標：<strong>${lv.passDesc}</strong></div>
+        <div class="level-meta">${best ? `最佳：${best} 分` : '尚未通關'}</div>
+      `;
+      const btn = document.createElement('button');
+      btn.className = unlocked ? (st > 0 ? 'toy-btn toy-white' : 'toy-btn toy-blue') : 'toy-btn toy-white';
+      btn.style.marginTop = '6px';
+      btn.style.justifyContent = 'center';
+      btn.style.padding = '6px 10px';
+      btn.style.fontSize = '0.84rem';
+      if (unlocked) {
+        btn.textContent = st > 0 ? '🔄 再挑戰拚三星' : '▶️ 出發挑戰！';
+        btn.addEventListener('click', () => startCampaignLevel(lv.id));
+      } else {
+        btn.disabled = true;
+        btn.textContent = `先過第 ${lv.id - 1} 關`;
+      }
+      div.appendChild(btn);
+      el.campaignGrid.appendChild(div);
+    });
+  }
+
+  function startCampaignLevel(id) {
+    const lv = CAMPAIGN_LEVELS.find(l => l.id === id);
+    if (!lv) return;
+    state.activeCampaignId = id;
+    state.mode = lv.mode;
+    if (lv.aiDiff) {
+      state.aiDifficulty = lv.aiDiff;
+      el.aiDifficulty.value = lv.aiDiff;
+    }
+    state.n = lv.n;
+    el.campaignModal.classList.remove('open');
+    initGame(true);
+  }
+
+  function submitToLeaderboard() {
+    if (state.submittedLb) return;
+    if (!profile.name) {
+      el.qClass.value = profile.cls || '';
+      el.qSeat.value = profile.seat || '';
+      el.qName.value = '';
+      el.qNameError.style.display = 'none';
+      el.quickNameModal.classList.add('open');
+      setTimeout(() => el.qName.focus(), 60);
+      return;
+    }
+    const s1 = sum(state.p1Cards);
+    const s2 = sum(state.p2Cards);
+    const nowStr = new Date().toLocaleDateString('zh-TW', { month: '2-digit', day: '2-digit' }) + ' ' +
+                   new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', hour12: false });
+    const pKey = `${profile.cls}|${profile.seat}|${profile.name}`;
+
+    if (state.mode === 'solo') {
+      const opt = OPT_MAP[state.n] || s1;
+      const rate = Number(((s1 / opt) * 100).toFixed(1));
+      lbData.solo.push({ cls: profile.cls || '—', seat: profile.seat || '—', name: profile.name, n: state.n, score: s1, opt, rate, time: nowStr });
+      lbData.solo.sort((a, b) => b.rate - a.rate || b.score - a.score);
+      if (lbData.solo.length > 100) lbData.solo.length = 100;
+    } else if (state.mode === 'ai') {
+      lbData.ai.push({ cls: profile.cls || '—', seat: profile.seat || '—', name: profile.name, ai: opponentLabel(), n: state.n, score: s1, oppScore: s2, margin: s1 - s2, time: nowStr });
+      lbData.ai.sort((a, b) => b.margin - a.margin || b.score - a.score);
+      if (lbData.ai.length > 100) lbData.ai.length = 100;
+    }
+
+    const stars = getTotalStars();
+    if (stars > 0) {
+      const cleared = Object.values(campaignData.stars || {}).filter(v => v > 0).length;
+      const totalBest = Object.values(campaignData.best || {}).reduce((a, b) => a + b, 0);
+      const ex = lbData.campaign.find(r => r.key === pKey);
+      const rec = { key: pKey, cls: profile.cls || '—', seat: profile.seat || '—', name: profile.name, stars, cleared, totalBest, time: nowStr };
+      if (ex) Object.assign(ex, rec);
+      else lbData.campaign.push(rec);
+      lbData.campaign.sort((a, b) => b.stars - a.stars || b.cleared - a.cleared || b.totalBest - a.totalBest);
+    }
+
+    saveJSON(LS.lb, lbData);
+    state.submittedLb = true;
+    currentLbTab = state.mode === 'ai' ? 'ai' : 'solo';
+    el.btnSubmitLb.disabled = true;
+    el.btnSubmitLb.textContent = '✅ 已成功登錄！';
+    el.btnViewLbNow.style.display = 'inline-flex';
+    const targetTabName = state.mode === 'ai' ? '🤖 打機器人榜' : '🧙‍♂️ 單人打怪榜';
+    el.submitLbNote.textContent = `已以「${formatFullProfile()}」登錄到【${targetTabName}】！`;
+    el.submitLbNote.style.display = 'block';
+  }
+
+  function renderLeaderboardModal() {
+    el.lbFilterRow.style.display = currentLbTab === 'solo' ? 'flex' : 'none';
+    el.lbBody.innerHTML = '';
+    if (currentLbTab === 'solo') {
+      el.lbHead.innerHTML = `<tr><th>名次</th><th>班級/座號</th><th>姓名</th><th>範圍</th><th>得分 / 滿分</th><th>達成率</th></tr>`;
+      const fN = el.lbFilterN.value;
+      const rows = lbData.solo.filter(r => fN === 'all' || String(r.n) === fN);
+      if (!rows.length) { el.lbBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:18px;">還沒有紀錄，快來當第一名！</td></tr>`; return; }
+      rows.slice(0, 50).forEach((r, i) => {
+        const m = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1;
+        el.lbBody.innerHTML += `<tr><td><strong>${m}</strong></td><td>${r.cls}/${r.seat}</td><td><strong>${r.name}</strong></td><td>1~${r.n}</td><td>${r.score} / ${r.opt}</td><td><strong>${r.rate}%</strong></td></tr>`;
+      });
+    } else if (currentLbTab === 'campaign') {
+      el.lbHead.innerHTML = `<tr><th>名次</th><th>班級/座號</th><th>姓名</th><th>過關數</th><th>總星數</th><th>累計高分</th></tr>`;
+      if (!lbData.campaign.length) { el.lbBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:18px;">還沒有闖關紀錄！</td></tr>`; return; }
+      lbData.campaign.slice(0, 50).forEach((r, i) => {
+        const m = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1;
+        el.lbBody.innerHTML += `<tr><td><strong>${m}</strong></td><td>${r.cls}/${r.seat}</td><td><strong>${r.name}</strong></td><td>${r.cleared}/${CAMPAIGN_LEVELS.length}</td><td style="color:#d97706;font-weight:900;">⭐ ${r.stars}</td><td>${r.totalBest}</td></tr>`;
+      });
+    } else {
+      el.lbHead.innerHTML = `<tr><th>名次</th><th>班級/座號</th><th>姓名</th><th>對手</th><th>比分</th><th>勝分差</th></tr>`;
+      if (!lbData.ai.length) { el.lbBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:18px;">還沒有對戰機器人紀錄！</td></tr>`; return; }
+      lbData.ai.slice(0, 50).forEach((r, i) => {
+        const m = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1;
+        const dTxt = r.margin > 0 ? `+${r.margin}` : r.margin < 0 ? `−${Math.abs(r.margin)}` : '0';
+        el.lbBody.innerHTML += `<tr><td><strong>${m}</strong></td><td>${r.cls}/${r.seat}</td><td><strong>${r.name}</strong></td><td>${r.ai}(${r.n})</td><td>${r.score}:${r.oppScore}</td><td style="font-weight:800;color:${r.margin >= 0 ? '#059669' : '#e11d48'};">${dTxt}</td></tr>`;
+      });
+    }
+  }
+
+  function exportCSV() {
+    let csv = '\uFEFF';
+    if (currentLbTab === 'solo') {
+      csv += '名次,班級,座號,姓名,n,得分,理論滿分,達成率(%),時間\n';
+      lbData.solo.forEach((r, i) => csv += `${i+1},${r.cls},${r.seat},${r.name},${r.n},${r.score},${r.opt},${r.rate},${r.time}\n`);
+    } else if (currentLbTab === 'campaign') {
+      csv += '名次,班級,座號,姓名,過關數,總星數,累計最高分,時間\n';
+      lbData.campaign.forEach((r, i) => csv += `${i+1},${r.cls},${r.seat},${r.name},${r.cleared},${r.stars},${r.totalBest},${r.time}\n`);
+    } else {
+      csv += '名次,班級,座號,姓名,對手,n,玩家得分,對手得分,勝分差,時間\n';
+      lbData.ai.forEach((r, i) => csv += `${i+1},${r.cls},${r.seat},${r.name},${r.ai},${r.n},${r.score},${r.oppScore},${r.margin},${r.time}\n`);
+    }
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `決戰魔因數_童趣版排行榜_${currentLbTab}.csv`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  // === 15. 事件綁定 ===
+  el.modePills.addEventListener('click', (e) => {
+    const btn = e.target.closest('.pill-btn');
+    if (!btn) return;
+    state.mode = btn.dataset.mode;
+    initGame(false);
+  });
+
+  el.sizePills.addEventListener('click', (e) => {
+    const btn = e.target.closest('.size-btn');
+    if (!btn) return;
+    state.n = parseInt(btn.dataset.n, 10);
+    initGame(false);
+  });
+
+  el.btnCancelConfirm.addEventListener('click', clearPending);
+  el.btnDoConfirm.addEventListener('click', () => {
+    if (state.pendingPick !== null) {
+      const p = state.pendingPick;
+      state.pendingPick = null;
+      saveSnapshot();
+      executeMove(p);
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (state.pendingPick !== null && !e.target.closest('.card-slot') && !e.target.closest('#bubbleBar')) {
+      clearPending();
+    }
+  });
+
+  el.btnHintTip.addEventListener('click', showSmartTip);
+  el.btnUndo.addEventListener('click', undoMove);
+  el.btnRestart.addEventListener('click', () => initGame(Boolean(state.activeCampaignId)));
+  el.btnPlayAgain.addEventListener('click', () => initGame(Boolean(state.activeCampaignId)));
+  el.btnLeaveCampaign.addEventListener('click', () => initGame(false));
+
+  el.btnSound.addEventListener('click', () => {
+    soundOn = !soundOn;
+    el.btnSound.textContent = soundOn ? '🔊' : '🔇';
+    if (soundOn) sfxSelect();
+  });
+
+  // 怎麼玩
+  el.btnHelp.addEventListener('click', () => el.helpModal.classList.add('open'));
+  el.btnCloseHelp.addEventListener('click', () => el.helpModal.classList.remove('open'));
+
+  // 設定與紀錄彈窗
+  el.btnSettings.addEventListener('click', () => {
+    el.inputClass.value = profile.cls || '';
+    el.inputSeat.value = profile.seat || '';
+    el.inputName.value = profile.name || '';
+    el.confirmMode.value = state.confirmMode;
+    el.ruleMode.value = state.ruleMode;
+    el.aiDifficulty.value = state.aiDifficulty;
+    el.hintMode.value = state.hintMode;
+    el.customMaxN.value = state.n;
+    renderRecordsTable();
+    el.settingsModal.classList.add('open');
+  });
+
+  el.settingTabs.addEventListener('click', (e) => {
+    const b = e.target.closest('.tab-btn');
+    if (!b) return;
+    const isLog = b.dataset.stab === 'log';
+    el.settingTabs.querySelectorAll('.tab-btn').forEach(x => x.classList.toggle('active', x === b));
+    el.settingPaneOpts.style.display = isLog ? 'none' : 'block';
+    el.settingPaneLog.style.display = isLog ? 'block' : 'none';
+  });
+
+  el.btnApplyCustomN.addEventListener('click', () => {
+    let v = parseInt(el.customMaxN.value, 10);
+    if (isNaN(v) || v < 6) v = 6;
+    if (v > 60) v = 60;
+    state.n = v;
+    el.settingsModal.classList.remove('open');
+    initGame(false);
+  });
+
+  el.btnSaveSettings.addEventListener('click', () => {
+    profile = { cls: el.inputClass.value.trim(), seat: el.inputSeat.value.trim(), name: el.inputName.value.trim() };
+    saveJSON(LS.profile, profile);
+    const ruleChanged = state.ruleMode !== el.ruleMode.value;
+    state.confirmMode = el.confirmMode.value;
+    state.ruleMode = el.ruleMode.value;
+    state.aiDifficulty = el.aiDifficulty.value;
+    state.hintMode = el.hintMode.value;
+    el.settingsModal.classList.remove('open');
+    clearPending();
+    if (ruleChanged) initGame(Boolean(state.activeCampaignId));
+    else { render(); setDefaultTurnBubble(); }
+  });
+
+  el.btnCopyLog.addEventListener('click', () => {
+    if (!state.records.length) return;
+    const lines = [
+      `【決戰魔因數紀錄】1～${state.n}｜${playerLabel()} ${sum(state.p1Cards)} 分 vs ${opponentLabel()} ${sum(state.p2Cards)} 分`,
+      ...state.records.map(r => r.isPenalty ? `[沒收] ${r.note}` : `第${r.step}手 ${r.actorName}選${r.pick} → 對手得[${r.factors.join(',')}]`)
+    ];
+    navigator.clipboard?.writeText(lines.join('\n')).then(() => {
+      el.btnCopyLog.textContent = '✅ 已複製';
+      setTimeout(() => (el.btnCopyLog.textContent = '📋 複製紀錄'), 1500);
+    });
+  });
+
+  // 闖關地圖
+  el.btnCampaign.addEventListener('click', () => { renderCampaignModal(); el.campaignModal.classList.add('open'); });
+  el.btnCloseCampaign.addEventListener('click', () => el.campaignModal.classList.remove('open'));
+  el.btnUnlockAll.addEventListener('click', () => {
+    if (confirm('要解鎖全部 8 個關卡以便課堂示範嗎？')) {
+      campaignData.unlockedMax = CAMPAIGN_LEVELS.length;
+      saveJSON(LS.campaign, campaignData);
+      renderCampaignModal();
+    }
+  });
+
+  // 排行榜
+  el.btnLeaderboard.addEventListener('click', () => { renderLeaderboardModal(); el.leaderboardModal.classList.add('open'); });
+  el.btnCloseLb.addEventListener('click', () => el.leaderboardModal.classList.remove('open'));
+  el.lbTabs.addEventListener('click', (e) => {
+    const b = e.target.closest('.tab-btn');
+    if (!b) return;
+    currentLbTab = b.dataset.tab;
+    el.lbTabs.querySelectorAll('.tab-btn').forEach(x => x.classList.toggle('active', x === b));
+    renderLeaderboardModal();
+  });
+  el.lbFilterN.addEventListener('change', renderLeaderboardModal);
+  el.btnExportCsv.addEventListener('click', exportCSV);
+  el.btnClearLb.addEventListener('click', () => {
+    if (confirm('確定要清空本機所有班級排行榜紀錄嗎？')) {
+      lbData = { solo: [], campaign: [], ai: [] };
+      saveJSON(LS.lb, lbData);
+      renderLeaderboardModal();
+    }
+  });
+
+  // 快速填名與結算
+  el.btnSubmitLb.addEventListener('click', submitToLeaderboard);
+  el.btnCancelQuickName.addEventListener('click', () => el.quickNameModal.classList.remove('open'));
+  function confirmQuickNameAndSubmit() {
+    const nm = el.qName.value.trim();
+    if (!nm) {
+      el.qNameError.style.display = 'block';
+      el.qName.focus();
+      return;
+    }
+    el.qNameError.style.display = 'none';
+    profile = { cls: el.qClass.value.trim(), seat: el.qSeat.value.trim(), name: nm };
+    saveJSON(LS.profile, profile);
+    el.quickNameModal.classList.remove('open');
+    renderCharactersAndHeader();
+    submitToLeaderboard();
+  }
+  el.btnConfirmQuickName.addEventListener('click', confirmQuickNameAndSubmit);
+  [el.qClass, el.qSeat, el.qName].forEach(inp => {
+    inp.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter') confirmQuickNameAndSubmit();
+    });
+  });
+  el.btnViewLbNow.addEventListener('click', () => {
+    el.resultModal.classList.remove('open');
+    el.lbTabs.querySelectorAll('.tab-btn').forEach(x => x.classList.toggle('active', x.dataset.tab === currentLbTab));
+    renderLeaderboardModal();
+    el.leaderboardModal.classList.add('open');
+  });
+
+  el.btnRevealSeq.addEventListener('click', () => el.sampleSeqBox.classList.toggle('open'));
+  el.btnCloseResult.addEventListener('click', () => el.resultModal.classList.remove('open'));
+  el.btnNextLevel.addEventListener('click', () => {
+    const nxt = parseInt(el.btnNextLevel.dataset.nextId, 10);
+    if (nxt) startCampaignLevel(nxt);
+  });
+
+  // 啟動遊戲
+  initGame(false);
+})();
+</script>
+
+
+</body></html>
